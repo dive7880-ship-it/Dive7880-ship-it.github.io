@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="엑셀자동화창안">
+  <rect width="64" height="64" rx="16" fill="#0e7a5f"/>
+  <path d="M18 18h28v6H26v6h16v6H26v6h20v6H18z" fill="#ffffff" opacity="0.16"/>
+  <text x="32" y="44" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle">엑</text>
+</svg>
