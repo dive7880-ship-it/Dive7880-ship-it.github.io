@@ -198,6 +198,7 @@ li { list-style: none; }
 
 /* anchor offsets under the two sticky bars */
 #excel, #lookbook, #products, #why, #how, #before, #faq, #kmong,
+#ai-crew, #card-thailand, #card-resell, #card-biz,
 #hana-videos, #curation, #hana-notes { scroll-margin-top: 138px; }
 
 /* ---------- buttons ---------- */
@@ -782,6 +783,17 @@ h1 {
 }
 .kmong-band p { font-size: 14px; color: var(--muted); line-height: 1.7; }
 .kmong-band p strong { color: var(--ink); }
+.kmong-status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kmong-status li {
+  font-size: 12.3px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  letter-spacing: -0.01em;
+}
+.kmong-status .is-done { background: #e6f4ef; color: var(--brand-dark); border-color: rgba(14, 122, 95, 0.22); }
+.kmong-status .is-wait { background: #fff6e5; color: #7a5a14; border-color: #f0d9a8; }
 
 /* features */
 
@@ -1217,6 +1229,180 @@ h1 {
 .curation-total strong { font-size: 15px; color: var(--hana-dark); }
 .curation-total span { color: var(--muted-2); }
 
+/* ---------- track 1 : AI crew (전담 AI 광고 모델 3인) ---------- */
+
+.crew-block { margin-top: 48px; padding: 0 24px; }
+.crew-head { max-width: 760px; margin-bottom: 26px; }
+
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.crew-card {
+  --accent: var(--brand);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.crew-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.crew-seoyeon { --accent: #16803c; }
+.crew-doyun { --accent: #4b46c4; }
+.crew-jiwoo { --accent: #0d7d84; }
+
+.crew-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #f2f5f7;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.crew-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.crew-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 26, 43, 0.8);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.crew-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 18px 20px 18px;
+}
+.crew-role { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0; }
+.crew-name { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; }
+.crew-name span {
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+  letter-spacing: 0.03em;
+}
+.crew-desc { font-size: 13.8px; color: var(--muted); line-height: 1.7; }
+.crew-ai {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #f1f5f8;
+  border: 1px dashed #cfdae6;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #44566c;
+  line-height: 1.5;
+}
+.crew-product {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 12px 12px 11px;
+  border-radius: 12px;
+  background: #f7faf9;
+  border: 1px solid var(--line);
+}
+.crew-product-k {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.crew-product-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.crew-product-name:hover { color: var(--accent); }
+.crew-product-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+.crew-product-meta strong { color: var(--ink); font-weight: 900; }
+.crew-channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.crew-handle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0;
+}
+.crew-soon {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef1f5;
+  border: 1px solid var(--line-2);
+}
+.crew-note {
+  margin-top: 16px;
+  font-size: 12.3px;
+  color: var(--muted-2);
+  line-height: 1.7;
+}
+.crew-note strong { color: var(--ink-2); }
+
+/* product card → 담당 AI 모델 칩 */
+
+.card-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: #f6f8fa;
+  border: 1px solid var(--line);
+}
+.card-model-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  flex: none;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px -3px rgba(12, 26, 43, 0.4);
+}
+.card-model-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.card-model-text span {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted-2);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.card-model-text strong { font-size: 13.5px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+.card-model-link {
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.card-model-link:hover { text-decoration: underline; }
+
 /* footer */
 
 .site-footer {
@@ -1278,6 +1464,7 @@ h1 {
   .header-inner { height: 60px; gap: 12px; }
   .track-tabs-bar { top: 60px; }
   #excel, #lookbook, #products, #why, #how, #before, #faq, #kmong,
+  #ai-crew, #card-thailand, #card-resell, #card-biz,
   #hana-videos, #curation, #hana-notes { scroll-margin-top: 128px; }
   .track-tabs { padding: 8px 14px; gap: 6px; }
   .track-tab { min-height: 40px; padding: 7px 8px; font-size: 13.2px; gap: 5px; }
@@ -1301,6 +1488,10 @@ h1 {
   .tile-title { font-size: 21px; }
   .tile-foot .btn { flex: 1 1 100%; }
   .video-grid { grid-template-columns: 1fr; }
+  .crew-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .crew-block { margin-top: 40px; padding: 0 16px; }
+  .card-model { padding: 5px 10px 5px 5px; gap: 8px; }
+  .card-model-avatar { width: 38px; height: 38px; }
   .kmong-band { padding: 22px 20px; }
   .kmong-band .btn { flex: 1 1 100%; }
   .sub-block { padding: 48px 0 4px; }
@@ -1308,8 +1499,12 @@ h1 {
   .disclosure-box { padding: 16px 16px; }
 }
 
+@media (max-width: 980px) {
+  .crew-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .card:hover, .btn:hover, .track-tile:hover, .curation-card:hover { transform: none; }
+  .card:hover, .btn:hover, .track-tile:hover, .curation-card:hover, .crew-card:hover { transform: none; }
 }
