@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="하나·두리·세리·네리와 추가 직원(최대 8명)이 함께 일하는 넓은 AI 사무실. 유리벽 회의실, 작은 말풍선, 기본 4줄로 늘이고 줄이는 미니 채팅 도크, 내장 아바타로 직원 추가·수정·삭제까지 한 화면에 담은 설치형 AI 사무실 v3.1.">
 <meta name="theme-color" content="#fff6e8">
+<meta name="description" content="하나·두리·세리·네리·퍼플·제미·그록 기본 7인 팀과 추가 직원(최대 10명)이 함께 일하는 넓은 AI 사무실. 유리벽 회의실, 작은 말풍선, 기본 4줄로 늘이고 줄이는 미니 채팅 도크, 내장 아바타로 직원 추가·수정·삭제까지 한 화면에 담은 설치형 AI 사무실 v3.2.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -45,6 +45,9 @@
   --duri: #187567;  --duri-soft: #d9f3ed;
   --seri: #1f5aa6;  --seri-soft: #dcebff;
   --neri: #6242b4;  --neri-soft: #ebe2ff;
+  --perplexity: #0b8ba0;  --perplexity-soft: #d2f4fa;
+  --gemini: #4c5bd4;  --gemini-soft: #e0e5ff;
+  --grok: #bf5444;  --grok-soft: #ffe1d8;
   --all: #7a5b34;   --all-soft: #f6ead7;
 }
 
@@ -70,6 +73,9 @@
     --duri: #82e2cd;  --duri-soft: #1c423c;
     --seri: #93c8ff;  --seri-soft: #1f3756;
     --neri: #c7acff;  --neri-soft: #382a5a;
+    --perplexity: #7fe3ef;  --perplexity-soft: #143a41;
+    --gemini: #acb6ff;  --gemini-soft: #252c63;
+    --grok: #ffa694;  --grok-soft: #4a261f;
     --all: #e5c08c;   --all-soft: #463a29;
   }
 }
@@ -381,6 +387,9 @@ img { -webkit-user-drag: none; }
 .sprite[data-m="duri"], .log-row[data-m="duri"], .chip[data-room="duri"] { --mc: var(--duri); --mt: var(--duri-soft); }
 .sprite[data-m="seri"], .log-row[data-m="seri"], .chip[data-room="seri"] { --mc: var(--seri); --mt: var(--seri-soft); }
 .sprite[data-m="neri"], .log-row[data-m="neri"], .chip[data-room="neri"] { --mc: var(--neri); --mt: var(--neri-soft); }
+.sprite[data-m="perplexity"], .log-row[data-m="perplexity"], .chip[data-room="perplexity"] { --mc: var(--perplexity); --mt: var(--perplexity-soft); }
+.sprite[data-m="gemini"], .log-row[data-m="gemini"], .chip[data-room="gemini"] { --mc: var(--gemini); --mt: var(--gemini-soft); }
+.sprite[data-m="grok"], .log-row[data-m="grok"], .chip[data-room="grok"] { --mc: var(--grok); --mt: var(--grok-soft); }
 .chip[data-room="all"] { --mc: var(--all); --mt: var(--all-soft); }
 
 /* name tag under each character */
@@ -409,6 +418,18 @@ img { -webkit-user-drag: none; }
   bottom: 100%;
   transform: translate(-50%, -3px);
 }
+/* 7인 회의실(두 줄 배치): 뒤줄은 머리 위, 앞줄은 발밑 이름표 (meet-back 기준으로만) */
+.stage.meeting-seven .sprite[data-m="duri"] .name-tag,
+.stage.meeting-seven .sprite[data-m="hana"] .name-tag {
+  top: 100%;
+  bottom: auto;
+  transform: translate(-50%, -4px);
+}
+.stage.meeting-seven .sprite.meet-back .name-tag {
+  top: auto;
+  bottom: 100%;
+  transform: translate(-50%, -3px);
+}
 /* 회의실에서는 말풍선이 뜬 사람 이름표를 잠시 숨김 (말풍선과 겹침 방지) */
 .stage.meeting .sprite:has(.bubble.show) .name-tag { opacity: 0; }
 
@@ -417,6 +438,9 @@ img { -webkit-user-drag: none; }
 .sprite[data-m="duri"] .char-img { animation: actNotes 5.4s ease-in-out infinite; }
 .sprite[data-m="seri"] .char-img { animation: actType 1.4s ease-in-out infinite; }
 .sprite[data-m="neri"] .char-img { animation: actScan 4.8s ease-in-out infinite; }
+.sprite[data-act="search"] .char-img { animation: actSearch 4.6s ease-in-out infinite; }
+.sprite[data-act="sketch"] .char-img { animation: actSketch 5.8s ease-in-out infinite; }
+.sprite[data-act="radar"] .char-img { animation: actRadar 3.6s ease-in-out infinite; }
 
 .char-fx {
   position: absolute;
@@ -445,6 +469,11 @@ img { -webkit-user-drag: none; }
 .fx-bulb { background: radial-gradient(circle, #ffe27a 0 42%, rgba(255, 226, 122, 0) 70%); border-radius: 50%; animation: fxBulb 5.4s ease-in-out infinite; }
 .fx-key { color: #fff3b0; text-shadow: 0 0 6px #ffd54a; animation: fxKey 1.4s steps(2, jump-none) infinite; }
 .fx-check { color: #1f8a4c; background: #fffdf5; border: 1.5px solid #1f8a4c; border-radius: 50%; animation: fxCheck 4.8s ease-in-out infinite; }
+.fx-search { width: 11px; height: 11px; right: 2px; top: 2px; border: 2.2px solid #18a6b3; border-radius: 50%; background: rgba(255, 255, 255, .55); animation: fxSearch 4.6s ease-in-out infinite; }
+.fx-search::after { content: ""; position: absolute; right: -4px; bottom: -3px; width: 5px; height: 2.2px; border-radius: 2px; background: #18a6b3; transform: rotate(45deg); }
+.fx-spark { color: #7d7bff; text-shadow: 0 0 6px #c2c6ff; animation: fxSpark 5.8s ease-in-out infinite; }
+.fx-radar { width: 13px; height: 13px; right: 0; top: 2px; border: 2px solid #e07763; border-radius: 50%; animation: fxRadar 3.6s ease-out infinite; }
+.fx-radar::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #e07763; }
 
 @keyframes walkWobble {
   0% { transform: translateY(0) rotate(0); }
@@ -504,6 +533,43 @@ img { -webkit-user-drag: none; }
   38% { opacity: 1; transform: scale(1.1); }
   48% { opacity: 1; transform: scale(1); }
   60% { opacity: 0; transform: scale(.8); }
+}
+@keyframes actSearch {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  22% { transform: translateX(-2.2px) rotate(-1.6deg); }
+  45% { transform: translateX(-2.2px) rotate(-1.2deg); }
+  68% { transform: translateX(2.2px) rotate(1.6deg); }
+  84% { transform: translateX(2px) rotate(1.2deg); }
+}
+@keyframes actSketch {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  18% { transform: rotate(-3.4deg) translateY(-1px); }
+  36% { transform: rotate(-1deg) translateY(0); }
+  58% { transform: rotate(3deg) translateY(-1px); }
+  76% { transform: rotate(0) translateY(0); }
+}
+@keyframes actRadar {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(-2.4px) rotate(-2deg); }
+  62% { transform: translateX(2.4px) rotate(2deg); }
+}
+@keyframes fxSearch {
+  0%, 24%, 100% { opacity: 0; transform: scale(.55) rotate(-12deg); }
+  36% { opacity: 1; transform: scale(1.05) rotate(0); }
+  62% { opacity: 1; transform: scale(1) rotate(8deg); }
+  74% { opacity: 0; transform: scale(.8) rotate(12deg); }
+}
+@keyframes fxSpark {
+  0%, 40%, 100% { opacity: 0; transform: scale(.4) rotate(0); }
+  50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+  60% { opacity: 1; transform: scale(1) rotate(35deg); }
+  70% { opacity: 0; transform: scale(.6) rotate(50deg); }
+}
+@keyframes fxRadar {
+  0% { opacity: 0; transform: scale(.35); }
+  18% { opacity: 1; transform: scale(.7); }
+  60% { opacity: .55; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -798,6 +864,9 @@ img { -webkit-user-drag: none; }
 .cust-row[data-m="duri"] { --mc: var(--duri); }
 .cust-row[data-m="seri"] { --mc: var(--seri); }
 .cust-row[data-m="neri"] { --mc: var(--neri); }
+.cust-row[data-m="perplexity"] { --mc: var(--perplexity); }
+.cust-row[data-m="gemini"] { --mc: var(--gemini); }
+.cust-row[data-m="grok"] { --mc: var(--grok); }
 .cust-field { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 .cust-field input {
   height: 44px;
@@ -872,9 +941,9 @@ img { -webkit-user-drag: none; }
   text-align: center;
 }
 
-/* ---------- Extra staff (5~8번째 직원) ---------- */
+/* ---------- Extra staff (SVG 아바타 직원 · 기본 7인 + 추가 직원) ---------- */
 .cust-layer { display: contents; }
-.sprite.custom .char-svg { display: block; }
+.sprite .char-svg { display: block; }
 .seat-rug {
   position: absolute;
   left: 50%;
@@ -1053,7 +1122,7 @@ img { -webkit-user-drag: none; }
     <div class="stage" id="stage">
       <img class="bg" id="bgImg" src="assets/office_bg.jpg" alt="햇살 드는 넓은 사무실 — 책상 네 자리, 유리벽 회의실, 커피바" draggable="false">
       <div class="meeting-glow" id="meetingGlow" aria-hidden="true"></div>
-      <button type="button" class="meeting-hotspot" id="meetingHotspot" aria-label="유리벽 회의실 — 네 명 모이기"></button>
+      <button type="button" class="meeting-hotspot" id="meetingHotspot" aria-label="유리벽 회의실 — 7명 모이기"></button>
 
       <div class="sprite" data-m="hana" id="sprite-hana">
         <div class="bubble-wrap">
@@ -1105,7 +1174,7 @@ img { -webkit-user-drag: none; }
 
   <footer class="dock" id="dock">
     <div class="chat-bar" id="chatBar">
-      <span class="log-title" id="logTitle">회의 · 네 명 모두에게 보임</span>
+      <span class="log-title" id="logTitle">회의 · 7명 모두에게 보임</span>
       <div class="chat-grip" id="chatGrip" role="separator" tabindex="0" aria-orientation="horizontal"
            aria-valuemin="0" aria-valuemax="360" aria-valuenow="136"
            aria-label="최근 대화 높이 조절 — 위아래로 끌거나 두 번 탭">
@@ -1129,7 +1198,10 @@ img { -webkit-user-drag: none; }
       <button type="button" class="chip" role="tab" data-room="duri" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">두리</span></button>
       <button type="button" class="chip" role="tab" data-room="seri" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">세리</span></button>
       <button type="button" class="chip" role="tab" data-room="neri" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">네리</span></button>
-      <button type="button" class="chip chip-add" id="chipAdd" aria-label="새 직원 추가 — 최대 8명"><span class="chip-plus" aria-hidden="true">＋</span></button>
+      <button type="button" class="chip" role="tab" data-room="perplexity" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">퍼플</span></button>
+      <button type="button" class="chip" role="tab" data-room="gemini" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">제미</span></button>
+      <button type="button" class="chip" role="tab" data-room="grok" aria-selected="false"><span class="chip-check" aria-hidden="true">✓</span><span class="chip-name">그록</span></button>
+      <button type="button" class="chip chip-add" id="chipAdd" aria-label="새 직원 추가 — 최대 10명"><span class="chip-plus" aria-hidden="true">＋</span></button>
     </div>
 
     <form class="dock-form" id="dockForm" autocomplete="off">
@@ -1161,11 +1233,11 @@ img { -webkit-user-drag: none; }
   <div class="sheet-body">
     <div class="stab active" id="stab-names" role="tabpanel" aria-label="이름 커스타마이즈 · 팀 관리">
       <div class="team-head">
-        <strong id="teamCount">팀 4명 · 최대 8명</strong>
+        <strong id="teamCount">팀 7명 · 최대 10명</strong>
         <button type="button" class="mini-add-btn" id="drawerAddBtn">＋ 직원 추가</button>
       </div>
       <div id="custRows"></div>
-      <button type="button" class="ghost-btn" id="custReset">기본 4명 이름 되돌리기</button>
+      <button type="button" class="ghost-btn" id="custReset">기본 7명 이름 되돌리기</button>
       <p class="sheet-note">이름·역할을 바꾸면 책상 이름표, 대화 대상 칩, 입력창 안내가 바로 바뀌어요. 추가한 직원은 ‘수정’에서 아바타·자리 액션도 바꿀 수 있어요.</p>
     </div>
     <div class="stab" id="stab-memo" role="tabpanel" aria-label="사무실 메모">
@@ -1185,7 +1257,7 @@ img { -webkit-user-drag: none; }
       <p class="sheet-note">앱 버전(v3.1.0)·화면 크기·지금 모드가 자동으로 함께 적혀요.</p>
     </div>
   </div>
-  <p class="sheet-foot">내 AI 팀 사무실 v3.1.0 · 베타 — 넓은 사무실 · 유리벽 회의실 · 미니 채팅 · 직원 추가</p>
+  <p class="sheet-foot">내 AI 팀 사무실 v3.2.0 · 베타 — 넓은 사무실 · 유리벽 회의실 · 미니 채팅 · 기본 7인 팀 · 직원 추가</p>
 </section>
 
 <section class="sheet staff-sheet" id="staffSheet" role="dialog" aria-modal="true" aria-labelledby="staffSheetTitle" hidden>
@@ -1216,7 +1288,7 @@ img { -webkit-user-drag: none; }
       <button type="button" class="ghost-btn" id="staffDelete" hidden>삭제</button>
       <button type="button" class="primary-btn" id="staffSave">사무실에 추가</button>
     </div>
-    <p class="sheet-note" id="staffNote">이름은 책상 이름표·대화 칩에 바로 반영되고, 추가한 직원은 이 기기에 저장돼 새로고침해도 그대로 있어요. (최대 8명)</p>
+    <p class="sheet-note" id="staffNote">이름은 책상 이름표·대화 칩에 바로 반영되고, 추가한 직원은 이 기기에 저장돼 새로고침해도 그대로 있어요. (최대 10명)</p>
   </div>
 </section>
 
@@ -1225,21 +1297,25 @@ img { -webkit-user-drag: none; }
   'use strict';
 
   /* ---------------- Constants ---------------- */
-  var APP_VERSION = '3.1.0';
+  var APP_VERSION = '3.2.0';
   var REPORT_EMAIL = 'dive7880@gmail.com';
   var IMG_W = 895, IMG_H = 1120;
-  var MAX_STAFF = 8;
+  var MAX_STAFF = 10;
 
-  /* 기본 4명 — 항상 사무실에 있고 지울 수 없다 (이름·역할만 바꿀 수 있음) */
+  /* 기본 7명 — 항상 사무실에 있고 지울 수 없다 (이름·역할만 바꿀 수 있음)
+     앞의 4명은 PNG 스프라이트, 뒤의 3명(퍼플·제미·그록)은 내장 SVG 아바타 */
   var BUILTIN = [
     { id: 'hana', name: '하나', role: '리더 · 총괄', img: 'assets/char_hana.png', action: 'coffee' },
     { id: 'duri', name: '두리', role: '기획자', img: 'assets/char_duri.png', action: 'memo' },
     { id: 'seri', name: '세리', role: '검색 · 마케팅', img: 'assets/char_seri.png', action: 'type' },
-    { id: 'neri', name: '네리', role: '점검 · 가디언', img: 'assets/char_neri.png', action: 'scan' }
+    { id: 'neri', name: '네리', role: '점검 · 가디언', img: 'assets/char_neri.png', action: 'scan' },
+    { id: 'perplexity', name: '퍼플', role: '팩트체크·출처 리서치', full: 'Perplexity', preset: 'mint', action: 'search' },
+    { id: 'gemini', name: '제미', role: '구글·유튜브·이미지 기획', full: 'Gemini', preset: 'spark', action: 'sketch' },
+    { id: 'grok', name: '그록', role: '해외 실시간 트렌드 발굴', full: 'Grok', preset: 'coral', action: 'radar' }
   ];
   var BUILTIN_IDS = BUILTIN.map(function (m) { return m.id; });
 
-  /* 현재 팀 (기본 4명 + 추가 직원) — rebuildMembers()가 채운다 */
+  /* 현재 팀 (기본 7명 + 추가 직원) — rebuildMembers()가 채운다 */
   var MEMBERS = BUILTIN.slice();
   var MEMBER_IDS = MEMBERS.map(function (m) { return m.id; });
   var ROOMS = ['all'].concat(MEMBER_IDS);
@@ -1250,7 +1326,11 @@ img { -webkit-user-drag: none; }
       hana: { x: 30.0, y: 63.5 },
       duri: { x: 11.5, y: 72.5 },
       seri: { x: 58.8, y: 77.0 },
-      neri: { x: 40.7, y: 87.0 }
+      neri: { x: 40.7, y: 87.0 },
+      /* 신규 기본 3명: 창가 앞 · 가운데 러그 · 커피바 앞 */
+      perplexity: { x: 34.5, y: 49.3 },
+      gemini: { x: 56.0, y: 58.5 },
+      grok: { x: 82.5, y: 73.0 }
     },
     meet: {
       duri: { x: 66.5, y: 40.5 },
@@ -1259,12 +1339,21 @@ img { -webkit-user-drag: none; }
       seri: { x: 82.8, y: 48.5 }
     }
   };
-  /* 추가 직원(5~8번째) 보조 좌석 — 남는 바닥: 가운데 러그 · 커피바 앞 · 창가 · 왼쪽 아래 */
+  /* 7인 회의실 좌석 — 두 줄 단체사진 배치 (뒤줄 3 · 앞줄 4). MEMBERS 순서(하나·두리·세리·네리·퍼플·제미·그록)대로 */
+  var MEET_SEVEN = [
+    { x: 72.5, y: 41.4 },  /* 하나 — 뒤줄 가운데 */
+    { x: 59.8, y: 48.8 },  /* 두리 — 앞줄 왼쪽 */
+    { x: 63.2, y: 41.4 },  /* 세리 — 뒤줄 왼쪽 */
+    { x: 68.2, y: 48.8 },  /* 네리 — 앞줄 가운데 왼쪽 */
+    { x: 81.8, y: 41.4 },  /* 퍼플 — 뒤줄 오른쪽 */
+    { x: 76.6, y: 48.8 },  /* 제미 — 앞줄 가운데 오른쪽 */
+    { x: 85.0, y: 48.8 }   /* 그록 — 앞줄 오른쪽 */
+  ];
+  /* 추가 직원(8~10번째) 보조 좌석 — 남는 바닥: 왼쪽 아래 · 회의실 앞 · 왼쪽 창가 */
   var EXTRA_DESK = [
-    { x: 56.0, y: 58.5 },
-    { x: 82.5, y: 73.0 },
-    { x: 21.0, y: 60.5 },
-    { x: 25.5, y: 79.0 }
+    { x: 25.5, y: 79.0 },
+    { x: 72.0, y: 50.5 },
+    { x: 21.0, y: 60.5 }
   ];
   /* 회의실 8자리 원형 분포 중심/반지름 (이미지 %) */
   var MEET_C = { x: 76.0, y: 44.0, rx: 11.5, ry: 5.4 };
@@ -1388,13 +1477,75 @@ img { -webkit-user-drag: none; }
         '<ellipse cx="30" cy="70" rx="5.5" ry="3.2" fill="#ffb3c1" opacity=".8"/><ellipse cx="70" cy="70" rx="5.5" ry="3.2" fill="#ffb3c1" opacity=".8"/>' +
         '<path d="M45 68 Q50 73 55 68" fill="none" stroke="#3b2b1f" stroke-width="2.2" stroke-linecap="round"/>' +
         '</svg>'
+    },
+    /* 신규 기본 3인 아바타 (퍼플·제미·그록) — 추가 직원 프리셋으로도 고를 수 있다 */
+    mint: {
+      label: '민트', mc: '#0b8ba0', mt: '#d2f4fa',
+      svg: '<svg class="char-img char-svg" viewBox="0 0 100 112" width="100" height="112" aria-hidden="true" focusable="false">' +
+        '<circle cx="29" cy="34" r="10" fill="#9fe6df"/><circle cx="71" cy="34" r="10" fill="#9fe6df"/>' +
+        '<circle cx="29" cy="34" r="4.5" fill="#e8fbfa"/><circle cx="71" cy="34" r="4.5" fill="#e8fbfa"/>' +
+        '<ellipse cx="50" cy="67" rx="34" ry="36" fill="#b3ede6"/>' +
+        '<ellipse cx="50" cy="82" rx="21" ry="17" fill="#f2fffd"/>' +
+        '<circle cx="37" cy="60" r="12.5" fill="#ffffff" stroke="#2b9aa3" stroke-width="2.6"/>' +
+        '<circle cx="63" cy="60" r="12.5" fill="#ffffff" stroke="#2b9aa3" stroke-width="2.6"/>' +
+        '<path d="M49.5 60 Q50 58 50.5 60 M24.5 58 L17 55 M75.5 58 L83 55" fill="none" stroke="#2b9aa3" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="38" cy="61.5" r="4.6" fill="#3b2b1f"/><circle cx="62" cy="61.5" r="4.6" fill="#3b2b1f"/>' +
+        '<circle cx="39.6" cy="59.8" r="1.6" fill="#fff"/><circle cx="63.6" cy="59.8" r="1.6" fill="#fff"/>' +
+        '<ellipse cx="24" cy="73" rx="5.5" ry="3.2" fill="#ffa7c0" opacity=".8"/><ellipse cx="76" cy="73" rx="5.5" ry="3.2" fill="#ffa7c0" opacity=".8"/>' +
+        '<path d="M45.5 71 Q50 75.5 54.5 71" fill="none" stroke="#3b2b1f" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<ellipse cx="34" cy="105" rx="7.5" ry="4.5" fill="#9fe6df"/><ellipse cx="66" cy="105" rx="7.5" ry="4.5" fill="#9fe6df"/>' +
+        '<path d="M28 89 Q39 84 50 89 Q61 84 72 89 L72 101 Q61 96 50 101 Q39 96 28 101 Z" fill="#fffdf3" stroke="#46b7ae" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '<path d="M50 89 V101" stroke="#46b7ae" stroke-width="2" stroke-linecap="round"/>' +
+        '<ellipse cx="26" cy="94" rx="6" ry="5" fill="#9fe6df"/><ellipse cx="74" cy="94" rx="6" ry="5" fill="#9fe6df"/>' +
+        '<circle cx="81" cy="23" r="8.5" fill="#ffffff" fill-opacity=".6" stroke="#2b9aa3" stroke-width="3.2"/>' +
+        '<path d="M87.5 29.5 L94 37" stroke="#2b9aa3" stroke-width="4.2" stroke-linecap="round"/>' +
+        '</svg>'
+    },
+    spark: {
+      label: '스파클', mc: '#4c5bd4', mt: '#e0e5ff',
+      svg: '<svg class="char-img char-svg" viewBox="0 0 100 112" width="100" height="112" aria-hidden="true" focusable="false">' +
+        '<path d="M50 2 L55.5 15.5 L69 21 L55.5 26.5 L50 40 L44.5 26.5 L31 21 L44.5 15.5 Z" fill="#9aa5ff"/>' +
+        '<path d="M50 11 L53 18.5 L60.5 21 L53 23.5 L50 31 L47 23.5 L39.5 21 L47 18.5 Z" fill="#e9ebff"/>' +
+        '<path d="M82 8 L84 14 L90 16 L84 18 L82 24 L80 18 L74 16 L80 14 Z" fill="#b9c0ff"/>' +
+        '<path d="M15 34 L17 39 L22 41 L17 43 L15 48 L13 43 L8 41 L13 39 Z" fill="#b9c0ff"/>' +
+        '<ellipse cx="50" cy="67" rx="33" ry="35" fill="#c7ceff"/>' +
+        '<ellipse cx="50" cy="83" rx="20" ry="16" fill="#f4f6ff"/>' +
+        '<ellipse cx="38.5" cy="62" rx="4.4" ry="5.2" fill="#3b2b1f"/><ellipse cx="61.5" cy="62" rx="4.4" ry="5.2" fill="#3b2b1f"/>' +
+        '<circle cx="40" cy="60.2" r="1.5" fill="#fff"/><circle cx="63" cy="60.2" r="1.5" fill="#fff"/>' +
+        '<ellipse cx="26" cy="72" rx="5.5" ry="3.2" fill="#ffa8d4" opacity=".8"/><ellipse cx="74" cy="72" rx="5.5" ry="3.2" fill="#ffa8d4" opacity=".8"/>' +
+        '<path d="M45 71 Q50 76 55 71" fill="none" stroke="#3b2b1f" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<ellipse cx="20" cy="84" rx="6.5" ry="5.5" fill="#b4bdff"/><ellipse cx="80" cy="84" rx="6.5" ry="5.5" fill="#b4bdff"/>' +
+        '<ellipse cx="36" cy="101" rx="8" ry="5" fill="#b4bdff"/><ellipse cx="64" cy="101" rx="8" ry="5" fill="#b4bdff"/>' +
+        '</svg>'
+    },
+    coral: {
+      label: '코랄', mc: '#bf5444', mt: '#ffe1d8',
+      svg: '<svg class="char-img char-svg" viewBox="0 0 100 112" width="100" height="112" aria-hidden="true" focusable="false">' +
+        '<path d="M22 46 L15 17 L41 29 Z" fill="#7f8ca6" stroke="#7f8ca6" stroke-width="5" stroke-linejoin="round"/>' +
+        '<path d="M78 46 L85 17 L59 29 Z" fill="#7f8ca6" stroke="#7f8ca6" stroke-width="5" stroke-linejoin="round"/>' +
+        '<path d="M25 40 L21 26 L35 32 Z" fill="#ffc7b9"/><path d="M75 40 L79 26 L65 32 Z" fill="#ffc7b9"/>' +
+        '<ellipse cx="50" cy="68" rx="33" ry="35" fill="#ffc2b3"/>' +
+        '<ellipse cx="50" cy="84" rx="20" ry="16" fill="#fff2ec"/>' +
+        '<ellipse cx="38.5" cy="62" rx="4.2" ry="5.2" fill="#30364a"/><ellipse cx="61.5" cy="62" rx="4.2" ry="5.2" fill="#30364a"/>' +
+        '<circle cx="40" cy="60.2" r="1.5" fill="#fff"/><circle cx="63" cy="60.2" r="1.5" fill="#fff"/>' +
+        '<ellipse cx="25" cy="72" rx="5.2" ry="3" fill="#ff9273" opacity=".55"/><ellipse cx="75" cy="72" rx="5.2" ry="3" fill="#ff9273" opacity=".55"/>' +
+        '<path d="M45.5 71.5 Q50 76 54.5 71.5" fill="none" stroke="#3b2b1f" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M50 34 V23" stroke="#7f8ca6" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<ellipse cx="50" cy="18" rx="13" ry="5.4" fill="#9aa8c2" stroke="#62708c" stroke-width="2.2" transform="rotate(-8 50 18)"/>' +
+        '<circle cx="51" cy="15" r="2.6" fill="#ff8a70"/>' +
+        '<path d="M67 13 A16 16 0 0 1 78 23 M71 6 A25 25 0 0 1 88 19" fill="none" stroke="#8f9db8" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<ellipse cx="36" cy="101" rx="8" ry="5" fill="#ffb3a1"/><ellipse cx="64" cy="101" rx="8" ry="5" fill="#ffb3a1"/>' +
+        '</svg>'
     }
   };
   var ACTIONS = [
     { id: 'coffee', label: '커피', icon: '☕', fxClass: 'fx-steam', fxText: '' },
     { id: 'memo', label: '메모', icon: '📝', fxClass: 'fx-bulb', fxText: '' },
     { id: 'type', label: '타자', icon: '⌨', fxClass: 'fx-key', fxText: '✦' },
-    { id: 'scan', label: '스캔', icon: '🔎', fxClass: 'fx-check', fxText: '✓' }
+    { id: 'scan', label: '스캔', icon: '🔎', fxClass: 'fx-check', fxText: '✓' },
+    { id: 'search', label: '검색·리딩', icon: '📖', fxClass: 'fx-search', fxText: '' },
+    { id: 'sketch', label: '스케치', icon: '✨', fxClass: 'fx-spark', fxText: '✦' },
+    { id: 'radar', label: '레이더', icon: '📡', fxClass: 'fx-radar', fxText: '' }
   ];
   function actionOf(id) {
     for (var i = 0; i < ACTIONS.length; i++) if (ACTIONS[i].id === id) return ACTIONS[i];
@@ -1465,10 +1616,10 @@ img { -webkit-user-drag: none; }
   }
   function rebuildMembers() {
     var list = BUILTIN.map(function (b) {
-      return { id: b.id, name: b.name, role: b.role, builtin: true, img: b.img, action: b.action, preset: null, seat: -1 };
+      return { id: b.id, name: b.name, role: b.role, full: b.full || null, builtin: true, img: b.img || null, action: b.action, preset: b.preset || null, seat: -1 };
     });
     state.custom.forEach(function (c, i) {
-      list.push({ id: c.id, name: c.name, role: c.role, builtin: false, img: null, action: c.action, preset: c.preset, seat: i });
+      list.push({ id: c.id, name: c.name, role: c.role, full: null, builtin: false, img: null, action: c.action, preset: c.preset, seat: i });
     });
     MEMBERS = list;
     MEMBER_IDS = list.map(function (m) { return m.id; });
@@ -1516,7 +1667,10 @@ img { -webkit-user-drag: none; }
     hana: '좋은 아침이에요! 넓은 사무실 어때요?',
     duri: '수첩에 오늘 기획 끄적이는 중!',
     seri: '키보드 탁탁, 트렌드 찾는 중이에요!',
-    neri: '체크보드로 꼼꼼히 점검 중!'
+    neri: '체크보드로 꼼꼼히 점검 중!',
+    perplexity: '출처부터 차근차근 팩트체크 중이에요!',
+    gemini: '별표 그리듯 아이디어 스케치 중이에요!',
+    grok: '해외 트렌드 레이더 돌리는 중이에요!'
   };
 
   var TAP_LINES = {
@@ -1542,27 +1696,54 @@ img { -webkit-user-drag: none; }
       '놓친 건 없는지 한 번 더 볼게요!',
       '고개 끄덕 — 통과예요!',
       '펜 돌리며 다음 항목 볼게요!'
+    ],
+    perplexity: [
+      '출처부터 하나씩 확인해 볼게요!',
+      '검색 결과를 원문으로 꼼꼼히 대조 중이에요!',
+      '팩트체크는 근거가 생명이에요!',
+      '책갈피 끼워 두고 이어서 읽을게요!'
+    ],
+    gemini: [
+      '아이디어 별이 반짝 떠올랐어요!',
+      '유튜브·이미지 기획안 스케치 중이에요!',
+      '구글 검색으로 좋은 소재 훑어볼게요!',
+      '별표 켜 두고 구도 잡는 중이에요!'
+    ],
+    grok: [
+      '해외 트렌드 레이더가 움직이고 있어요!',
+      '방금 뜨는 실시간 이슈를 스캔 중이에요!',
+      '해외 쪽에서 화제 거리 찾아볼게요!',
+      '레이더 반응이 꽤 좋은데요?'
     ]
   };
 
-  /* 추가 직원 대사 — 자리 액션(커피·메모·타자·스캔)에 따라 달라진다 */
+  /* 추가 직원 대사 — 자리 액션(커피·메모·타자·스캔·검색·스케치·레이더)에 따라 달라진다 */
   var ACTION_FIRST = {
     coffee: '첫 커피 한 잔 내리고 바로 합류했어요!',
     memo: '새 수첩 펼치고 기다리고 있었어요!',
     type: '키보드 연결 완료 — 바로 시작할게요!',
-    scan: '체크보드 들고 준비됐어요!'
+    scan: '체크보드 들고 준비됐어요!',
+    search: '책 펼치고 출처 찾을 준비가 됐어요!',
+    sketch: '스케치북 펼치고 아이디어 기다렸어요!',
+    radar: '레이더 켜고 실시간 트렌드 볼 준비 완료예요!'
   };
   var ACTION_TAP = {
     coffee: ['한 모금 마시고 바로 갈게요!', '따뜻한 커피 덕분에 집중이 잘 돼요!', '필요한 거 있으면 불러 주세요!'],
     memo: ['수첩에 적어 둘게요 — 잊지 않을게요!', '좋은 생각이 떠올랐어요!', '오늘 할 일 차곡차곡 적는 중이에요!'],
     type: ['키보드 탁탁 — 열심히 정리 중이에요!', '자료 정리해서 곧 보여 드릴게요!', '한 줄씩 차분히 적고 있어요!'],
-    scan: ['하나씩 꼼꼼히 살펴보는 중이에요!', '빠진 게 없는지 다시 확인할게요!', '점검 통과예요!']
+    scan: ['하나씩 꼼꼼히 살펴보는 중이에요!', '빠진 게 없는지 다시 확인할게요!', '점검 통과예요!'],
+    search: ['원문부터 꼼꼼히 읽어 볼게요!', '출처가 맞는지 하나씩 대조 중이에요!', '찾은 자료에 근거 링크 붙여 둘게요!'],
+    sketch: ['아이디어 스케치 한 장 더 그려 볼게요!', '별표 치며 구도 잡는 중이에요!', '이 컨셉, 이미지로도 좋겠는데요?'],
+    radar: ['해외 실시간 반응을 계속 스캔 중이에요!', '방금 막 뜬 트렌드가 잡혔어요!', '레이더 화면에 반응이 들어오고 있어요!']
   };
   var ACTION_CHIME = {
     coffee: ['커피 마시고 바로 도울게요!', '제가 옆에서 챙겨 볼게요!'],
     memo: ['수첩에 적어 둘게요!', '메모해서 정리해 둘게요!'],
     type: ['정리해서 올려 드릴게요!', '바로 작성해 볼게요!'],
-    scan: ['놓친 부분 없는지 볼게요!', '한 번 더 점검할게요!']
+    scan: ['놓친 부분 없는지 볼게요!', '한 번 더 점검할게요!'],
+    search: ['출처부터 찾아볼게요!', '근거 자료 확인해서 붙여 드릴게요!'],
+    sketch: ['아이디어 스케치해 볼게요!', '이미지 구상해서 그려 볼게요!'],
+    radar: ['해외 반응부터 훑어볼게요!', '실시간 트렌드 보고 드릴게요!']
   };
   function firstLineFor(id) {
     if (FIRST_LINES[id]) return FIRST_LINES[id];
@@ -1575,12 +1756,15 @@ img { -webkit-user-drag: none; }
 
   var TOPIC_RULES = [
     ['meet', ['회의', '모여', '모이기', '모이자', '회의실']],
+    ['fact', ['팩트', '출처', '근거', '사실', '리서치', '인용']],
+    ['trend', ['해외', '트렌드', '실시간', '요즘 뜨는']],
+    ['media', ['유튜브', '이미지', '썸네일', '구글', '포스터', '표지']],
     ['todo', ['할 일', '할일', '정리', '일정', '브리핑', '투두', 'todo']],
     ['idea', ['콘텐츠', '아이디어', '기획', '스토리', '영상', '쇼츠', '소설', '제목', '컨셉']],
-    ['keyword', ['키워드', '검색', '마케팅', '해시태그', '유입', '노출', '트렌드', '홍보']],
+    ['keyword', ['키워드', '검색', '마케팅', '해시태그', '유입', '노출', '홍보']],
     ['check', ['오류', '점검', '버그', '검사', '검증', '체크', '정책', '위험', '신고', '에러']]
   ];
-  var TOPIC_EXPERT = { todo: 'hana', idea: 'duri', keyword: 'seri', check: 'neri', meet: 'hana' };
+  var TOPIC_EXPERT = { todo: 'hana', idea: 'duri', keyword: 'seri', check: 'neri', meet: 'hana', fact: 'perplexity', trend: 'grok', media: 'gemini' };
 
   var ANSWER = {
     hana: {
@@ -1629,6 +1813,48 @@ img { -webkit-user-drag: none; }
         '\'{text}\' 안전하게 가도 될까요? 체크리스트로 하나씩 확인해 볼게요.',
         '\'{text}\' — 위험한 부분이 없는지 꼼꼼히 살펴봤어요. 통과예요!',
         '\'{text}\' 확인했습니다. 놓친 부분 두 가지를 메모해 둘게요.'
+      ]
+    },
+    perplexity: {
+      fact: '출처 확인부터 할게요 — 원문 세 곳을 대조해서 근거와 함께 정리해 드릴게요.',
+      trend: '해외 보도와 실시간 언급량을 함께 대조해 볼게요. 근거 링크도 붙여 드릴게요.',
+      media: '이미지·유튜브 자료의 원출처와 사용 조건부터 확인해 둘게요.',
+      todo: '할 일마다 필요한 근거 자료를 찾아서 순서대로 붙여 둘게요.',
+      idea: '사례와 사실 자료를 찾아 기획의 근거로 정리할게요.',
+      keyword: '키워드마다 검색 근거를 찾아 출처와 함께 표로 정리할게요.',
+      check: '사실과 다른 부분이 없는지 출처로 하나씩 대조해 볼게요.',
+      meet: '회의에 쓸 팩트 자료와 출처 목록을 준비해 갈게요!',
+      generic: [
+        '\'{text}\' — 출처부터 찾아서 확인하고 정리해 드릴게요.',
+        '\'{text}\' 관련 자료를 원문으로 대조해 볼게요. 근거와 함께 말씀드릴게요.',
+        '좋아요! \'{text}\'에 필요한 근거를 모아 출처와 함께 정리할게요.'
+      ]
+    },
+    gemini: {
+      media: '유튜브·이미지·구글 검색 흐름에 맞춰 기획안을 스케치해 볼게요. 썸네일 구도까지 잡아 드릴게요.',
+      idea: '아이디어 별을 그리듯 세 가지로 펼쳐 볼게요: ① 유튜브 쇼츠 ② 이미지 카드 ③ 구글 검색용 제목.',
+      keyword: '구글·유튜브에서 잘 통하는 키워드와 이미지 방향을 함께 정리해 드릴게요.',
+      check: '이미지 저작권과 유튜브 정책에 걸릴 부분이 없는지 먼저 확인해 둘게요.',
+      todo: '할 일을 구글 캘린더·유튜브 업로드 순서로 나눠 스케치해 드릴게요.',
+      meet: '회의 안건을 이미지 보드로 그려서 들고 갈게요!',
+      generic: [
+        '\'{text}\' — 이미지와 영상 구도로 스케치해서 보여 드릴게요.',
+        '좋아요! \'{text}\'를 유튜브·구글 검색에 맞게 기획해 볼게요.',
+        '\'{text}\' 아이디어에 별 하나 더 얹어서 기획안으로 정리할게요!'
+      ]
+    },
+    grok: {
+      trend: '해외 실시간 반응을 훑어봤어요 — 지금 막 올라오는 키워드 세 개를 뽑아 드릴게요. 반응이 빠른 순서대로 정리했어요.',
+      keyword: '해외에서 먼저 뜨는 키워드와 국내 반응을 비교해서 정리해 드릴게요.',
+      idea: '해외에서 먼저 반응 좋은 형식을 찾아 국내용 아이디어로 바꿔 볼게요.',
+      media: '해외 유튜브·이미지 트렌드에서 잘 먹히는 구도를 찾아 드릴게요.',
+      check: '해외에서 문제 된 사례가 있는지 실시간으로 확인해 볼게요.',
+      todo: '지금 뜨는 해외 이슈부터 빠른 순서로 훑어서 정리해 드릴게요.',
+      meet: '회의에 해외 실시간 트렌드 브리핑을 들고 갈게요!',
+      generic: [
+        '\'{text}\' — 해외 반응부터 실시간으로 훑어볼게요.',
+        '좋아요! \'{text}\'에 대한 해외 트렌드를 레이더처럼 찾아볼게요.',
+        '\'{text}\' 건, 지금 해외에서 어떻게 도는지 확인해서 말씀드릴게요.'
       ]
     }
   };
@@ -1780,7 +2006,7 @@ img { -webkit-user-drag: none; }
     imgRect = { x: (w - dispW) / 2, y: (h - dispH) / 2, w: dispW, h: dispH };
 
     var nStaff = MEMBERS.length;
-    var meetFactor = nStaff <= 4 ? 1 : (nStaff === 5 ? 0.95 : (nStaff === 6 ? 0.88 : 0.82));
+    var meetFactor = nStaff <= 4 ? 1 : (nStaff === 5 ? 0.95 : (nStaff === 6 ? 0.88 : (nStaff === 7 ? 0.68 : 0.82)));
     var ch = Math.round(h * (state.meeting ? 0.092 * meetFactor : 0.135));
     stage.style.setProperty('--char-h', ch + 'px');
     /* 사무실이 작아진 만큼(채팅창을 키울 때) 말풍선도 줄여 겹침을 막는다. 직원이 많을수록 조금 더 좁게 */
@@ -1815,6 +2041,8 @@ img { -webkit-user-drag: none; }
   }
   function meetAnchorFor(m, i, n) {
     if (n <= 4 && m.builtin && ANCHORS.meet[m.id]) return ANCHORS.meet[m.id];
+    /* 7인은 두 줄 단체사진 배치 — 겹침 없이 회의실 안에 */
+    if (n === MEET_SEVEN.length && MEET_SEVEN[i]) return MEET_SEVEN[i];
     var start = -90 - (180 / n);
     var th = (start + i * (360 / n)) * Math.PI / 180;
     return { x: MEET_C.x + MEET_C.rx * Math.cos(th), y: MEET_C.y + MEET_C.ry * Math.sin(th) };
@@ -1823,6 +2051,7 @@ img { -webkit-user-drag: none; }
   function positionSprites(animate) {
     var n = MEMBERS.length;
     stage.classList.toggle('meeting-many', state.meeting && n > 4);
+    stage.classList.toggle('meeting-seven', state.meeting && n === MEET_SEVEN.length);
     MEMBERS.forEach(function (m, i) {
       var a = state.meeting ? meetAnchorFor(m, i, n) : deskAnchorFor(m);
       var p = imgPctPoint(a.x, a.y);
@@ -2375,10 +2604,10 @@ img { -webkit-user-drag: none; }
       var st = state.staff[m.id];
       var row = el('div', 'cust-row');
       row.setAttribute('data-m', m.id);
-      if (m.builtin) {
+      if (m.builtin && !m.preset) {
         row.appendChild(el('span', 'cust-dot'));
       } else {
-        row.classList.add('is-custom');
+        if (!m.builtin) row.classList.add('is-custom');
         var av = AVATARS[m.preset] || AVATARS.cat;
         row.style.setProperty('--mc', av.mc);
         row.style.setProperty('--mt', av.mt);
@@ -2531,7 +2760,7 @@ img { -webkit-user-drag: none; }
     var av = AVATARS[c.preset] || AVATARS.cat;
     var ac = actionOf(c.action);
     var nm = state.staff[c.id] ? state.staff[c.id].name : c.name;
-    var wrap = el('div', 'sprite custom');
+    var wrap = el('div', c.builtin ? 'sprite svg-staff' : 'sprite custom');
     wrap.id = 'sprite-' + c.id;
     wrap.setAttribute('data-m', c.id);
     wrap.setAttribute('data-preset', c.preset);
@@ -2571,8 +2800,9 @@ img { -webkit-user-drag: none; }
 
   function buildCustomSprites() {
     customSpritesEl.innerHTML = '';
-    state.custom.forEach(function (c) {
-      customSpritesEl.appendChild(spriteMarkup(c));
+    /* PNG 스프라이트가 아닌 기본 직원(퍼플·제미·그록)도 여기에 함께 그린다 */
+    MEMBERS.forEach(function (m) {
+      if (!m.img) customSpritesEl.appendChild(spriteMarkup(m));
     });
   }
   function rebuildOneSprite(c, pop) {

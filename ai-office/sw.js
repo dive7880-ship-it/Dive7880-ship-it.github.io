@@ -1,5 +1,5 @@
 /* 하나네 AI 사무실 v3 — 서비스 워커 (기본 캐시 + 오프라인 폴백) */
-const CACHE_NAME = 'ai-office-v3.2';
+const CACHE_NAME = 'ai-office-v3.3';
 const APP_SHELL = [
   './',
   './index.html',
