@@ -1613,16 +1613,22 @@ img { -webkit-user-drag: none; }
   var CHAT_MIN_STAGE = 280;     /* 사무실·회의실이 가려지지 않게 남기는 최소 높이 */
 
   function viewportH() { return window.innerHeight || document.documentElement.clientHeight || 844; }
+  /* 실제 앱 높이 (안드로이드 래퍼의 하단 배너 자리를 뺀 값) */
+  function appH() {
+    var appEl = document.getElementById('app');
+    var h = appEl ? appEl.clientHeight : 0;
+    return h > 0 ? h : viewportH();
+  }
 
   function chatMaxH() {
-    var vh = viewportH();
+    var vh = appH();
     var topH = topbar ? topbar.getBoundingClientRect().height : 56;
     var baseH = chatBar.offsetHeight + chipRow.offsetHeight + dockForm.offsetHeight + 10;
     var capByStage = vh - topH - baseH - CHAT_MIN_STAGE;
     return Math.max(CHAT_DEFAULT, Math.min(Math.round(vh * CHAT_MAX_PCT), Math.round(capByStage)));
   }
   function chatLargeH() {
-    return Math.min(chatMaxH(), Math.round(viewportH() * CHAT_LARGE_PCT));
+    return Math.min(chatMaxH(), Math.round(appH() * CHAT_LARGE_PCT));
   }
   function chatOpen() { return state.chatH > 0; }
 
