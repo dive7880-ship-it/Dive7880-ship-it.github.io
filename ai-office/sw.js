@@ -1,11 +1,16 @@
-/* 하나네 AI 사무실 — 서비스 워커 (기본 캐시 + 오프라인 폴백) */
-const CACHE_NAME = 'ai-office-v1';
+/* 하나네 AI 사무실 v3 — 서비스 워커 (기본 캐시 + 오프라인 폴백) */
+const CACHE_NAME = 'ai-office-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/office_bg.jpg',
+  './assets/char_hana.png',
+  './assets/char_duri.png',
+  './assets/char_seri.png',
+  './assets/char_neri.png'
 ];
 
 self.addEventListener('install', event => {
