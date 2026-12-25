@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="하나·두리·세리·네리가 일하는 넓은 AI 사무실. 유리벽 회의실, 작은 말풍선, 미니 채팅 도크를 한 화면에 담은 설치형 AI 사무실 v3.">
+<meta name="description" content="하나·두리·세리·네리가 일하는 넓은 AI 사무실. 유리벽 회의실, 작은 말풍선, 기본 4줄로 늘이고 줄이는 미니 채팅 도크를 한 화면에 담은 설치형 AI 사무실 v3.">
 <meta name="theme-color" content="#fff6e8">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -39,6 +39,7 @@
   --shadow: 0 6px 16px rgba(73, 47, 20, .14);
   --dock-bg: rgba(255, 252, 246, .88);
   --sheet-bg: #fffcf6;
+  --grip: rgba(107, 86, 69, .42);
 
   --hana: #b23a6b;  --hana-soft: #ffe1ec;
   --duri: #187567;  --duri-soft: #d9f3ed;
@@ -64,6 +65,7 @@
     --shadow: 0 8px 22px rgba(0, 0, 0, .5);
     --dock-bg: rgba(36, 30, 26, .88);
     --sheet-bg: #2c2520;
+    --grip: rgba(205, 185, 166, .48);
     --hana: #ff9fc2;  --hana-soft: #4a2637;
     --duri: #82e2cd;  --duri-soft: #1c423c;
     --seri: #93c8ff;  --seri-soft: #1f3756;
@@ -295,13 +297,13 @@ img { -webkit-user-drag: none; }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  max-width: 132px;
+  max-width: var(--bub-max, 132px);
   padding: 5px 9px 6px;
   border-radius: 13px;
   border: 2px solid var(--mc);
   background: var(--mt);
   color: var(--ink);
-  font-size: 11px;
+  font-size: var(--bub-font, 11px);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -509,7 +511,7 @@ img { -webkit-user-drag: none; }
   .sprite, .char-img, .meeting-glow { transition: none !important; }
 }
 
-/* ---------- Bottom mini chat dock ---------- */
+/* ---------- Bottom mini chat dock (4줄 기본 노출 · 드래그 리사이즈) ---------- */
 .dock {
   position: relative;
   flex: 0 0 auto;
@@ -521,45 +523,69 @@ img { -webkit-user-drag: none; }
   backdrop-filter: blur(12px);
   border-top: 1.5px solid var(--line);
   border-radius: 20px 20px 0 0;
-  padding: 4px 10px calc(6px + env(safe-area-inset-bottom));
+  padding: 0 10px calc(6px + env(safe-area-inset-bottom));
   box-shadow: 0 -6px 18px rgba(60, 40, 20, .12);
   z-index: 30;
+  --chat-h: 136px;
 }
 
-.dock-log {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  display: none;
-  flex-direction: column;
-  max-height: min(46dvh, 420px);
-  background: var(--dock-bg);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1.5px solid var(--line);
-  border-bottom: none;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -10px 26px rgba(50, 32, 12, .18);
-  overflow: hidden;
-}
-.dock.expanded .dock-log { display: flex; }
-
-.log-head {
+/* 최근 대화 머리줄 — 가운데 리사이즈 손잡이 바 · 제목 · 크기 순환 버튼 */
+.chat-bar {
+  position: relative;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 8px 4px 14px;
+  gap: 6px;
+  height: 44px;
+  margin: 0 -10px;
+  padding: 0 4px 0 14px;
   border-bottom: 1px dashed var(--line);
 }
-.log-title { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.log-close {
+.dock.chat-collapsed .chat-bar { border-bottom: none; }
+.log-title {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-grip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: 18px 18px 0 0;
+}
+.chat-grip::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: 0; }
+.chat-grip:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.grip-pill {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--grip);
+  transition: background .15s ease, transform .15s ease;
+  pointer-events: none;
+}
+.dock.resizing .grip-pill, .chat-grip:active .grip-pill { background: var(--accent); transform: scaleX(1.18); }
+.log-size {
+  position: relative;
+  z-index: 2;
   flex: 0 0 auto;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: none;
   border-radius: 12px;
   background: transparent;
@@ -567,25 +593,40 @@ img { -webkit-user-drag: none; }
   font-size: 12.5px;
   font-weight: 800;
 }
-.log-close:active { background: var(--surface-2); }
+.log-size:active { background: var(--surface-2); }
+
+.dock-log {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: var(--chat-h, 136px);
+  max-height: 58dvh;
+  margin: 0 -10px;
+  overflow: hidden;
+  transition: height .22s ease;
+}
+.dock.resizing .dock-log { transition: none; }
+.dock.chat-collapsed .dock-log { display: none; }
 
 .log-list {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 4px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  min-height: 84px;
+  gap: 6px;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
-.log-empty { margin: 14px 0; text-align: center; font-size: 12.5px; color: var(--ink-soft); }
+.log-empty { margin: 8px 0; text-align: center; font-size: 12.5px; color: var(--ink-soft); }
 .log-row { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; line-height: 1.42; }
 .log-who { flex: 0 0 auto; font-weight: 800; color: var(--mc, var(--ink-soft)); white-space: nowrap; }
 .log-row[data-m="me"] .log-who { color: var(--ink-soft); }
 .log-text { min-width: 0; word-break: break-word; overflow-wrap: anywhere; white-space: pre-wrap; }
 
-.quick-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 12px 8px; }
+.quick-row { display: none; flex-wrap: wrap; gap: 6px; padding: 4px 12px 8px; }
+.dock.chat-tall .quick-row { display: flex; }
 .quick-chip {
   min-height: 44px;
   padding: 0 11px;
@@ -907,11 +948,16 @@ img { -webkit-user-drag: none; }
   </main>
 
   <footer class="dock" id="dock">
-    <div class="dock-log" id="dockLog" role="region" aria-label="최근 대화">
-      <div class="log-head">
-        <span class="log-title" id="logTitle">회의 · 네 명 모두에게 보임</span>
-        <button type="button" class="log-close" id="btnLogClose" aria-label="대화 접기">접기</button>
+    <div class="chat-bar" id="chatBar">
+      <span class="log-title" id="logTitle">회의 · 네 명 모두에게 보임</span>
+      <div class="chat-grip" id="chatGrip" role="separator" tabindex="0" aria-orientation="horizontal"
+           aria-valuemin="0" aria-valuemax="360" aria-valuenow="136"
+           aria-label="최근 대화 높이 조절 — 위아래로 끌거나 두 번 탭">
+        <span class="grip-pill" aria-hidden="true"></span>
       </div>
+      <button type="button" class="log-size" id="btnChatSize" aria-label="최근 대화 크기 바꾸기 — 접기·기본·크게">크게</button>
+    </div>
+    <div class="dock-log" id="dockLog" role="region" aria-label="최근 대화">
       <div class="log-list" id="logList" aria-live="polite"></div>
       <div class="quick-row" id="quickRow" aria-label="빠른 한 줄">
         <button type="button" class="quick-chip" data-quick="오늘 할 일 정리해 줘">할 일 정리</button>
@@ -1024,7 +1070,8 @@ img { -webkit-user-drag: none; }
     chat: function (room) { return 'office:v3:chat:' + room; },
     last: function (id) { return 'office:v3:last:' + id; },
     memo: 'office:v3:memo',
-    reportDraft: 'office:v3:reportDraft'
+    reportDraft: 'office:v3:reportDraft',
+    chatHeight: 'office:v3:chatHeight'
   };
   var SS = {
     room: 'office:v3:room',
@@ -1054,7 +1101,9 @@ img { -webkit-user-drag: none; }
   var state = {
     room: 'all',
     meeting: lsGet(K.meeting) === '1',
-    expanded: false,
+    chatH: 136,
+    chatPref: 136,
+    lastChatH: 136,
     staff: {},
     chats: {},
     last: {},
@@ -1225,6 +1274,7 @@ img { -webkit-user-drag: none; }
   /* ---------------- DOM refs ---------------- */
   var stage = document.getElementById('stage');
   var stageWrap = document.getElementById('stageWrap');
+  var topbar = document.querySelector('.topbar');
   var bgImg = document.getElementById('bgImg');
   var meetingGlow = document.getElementById('meetingGlow');
   var hotspot = document.getElementById('meetingHotspot');
@@ -1233,10 +1283,12 @@ img { -webkit-user-drag: none; }
   var btnMeet = document.getElementById('btnMeet');
   var meetLabel = document.getElementById('meetLabel');
   var dock = document.getElementById('dock');
+  var chatBar = document.getElementById('chatBar');
+  var chatGrip = document.getElementById('chatGrip');
+  var btnChatSize = document.getElementById('btnChatSize');
   var dockLog = document.getElementById('dockLog');
   var logTitle = document.getElementById('logTitle');
   var logList = document.getElementById('logList');
-  var btnLogClose = document.getElementById('btnLogClose');
   var quickRow = document.getElementById('quickRow');
   var dockForm = document.getElementById('dockForm');
   var dockInput = document.getElementById('dockInput');
@@ -1297,6 +1349,9 @@ img { -webkit-user-drag: none; }
 
     var ch = Math.round(h * (state.meeting ? 0.092 : 0.135));
     stage.style.setProperty('--char-h', ch + 'px');
+    /* 사무실이 작아진 만큼(채팅창을 키울 때) 말풍선도 줄여 겹침을 막는다 */
+    stage.style.setProperty('--bub-max', Math.max(84, Math.min(132, Math.round(w * 0.36))) + 'px');
+    stage.style.setProperty('--bub-font', Math.max(9.5, Math.min(11, w * 0.03)).toFixed(1) + 'px');
 
     var r = imgPctRect(MEET_RECT.x, MEET_RECT.y, MEET_RECT.w, MEET_RECT.h);
     [meetingGlow, hotspot].forEach(function (elm) {
@@ -1311,6 +1366,12 @@ img { -webkit-user-drag: none; }
 
   function spriteOf(id) { return document.getElementById('sprite-' + id); }
   function bubbleOf(id) { return document.getElementById('bubble-' + id); }
+
+  var layoutRaf = 0;
+  function scheduleLayout() {
+    if (layoutRaf) return;
+    layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; layoutStage(false); });
+  }
 
   function positionSprites(animate) {
     var set = state.meeting ? ANCHORS.meet : ANCHORS.desk;
@@ -1366,7 +1427,7 @@ img { -webkit-user-drag: none; }
       var maxLeft = Math.max(minLeft, stageW - 8 - it.w);
       var baseLeft = Math.min(Math.max(it.cx - it.w / 2, minLeft), maxLeft);
       var best = null;
-      var maxDy = Math.min(150, Math.max(0, Math.round(stageH * 0.30)));
+      var maxDy = Math.min(260, Math.max(120, Math.round(stageH * 0.62)));
       for (var dy = 0; dy <= maxDy; dy += 4) {
         var top = it.bottom - it.h - dy;
         if (top < 6) break;
@@ -1503,7 +1564,7 @@ img { -webkit-user-drag: none; }
     var arr = getChat(room);
     arr.push(msg);
     saveChat(room);
-    if (state.room === room && state.expanded) renderLog();
+    if (state.room === room && state.chatH > 0) renderLog();
   }
 
   /* ---------------- Chat log rendering ---------------- */
@@ -1514,10 +1575,21 @@ img { -webkit-user-drag: none; }
     var chat = getChat(state.room);
     logTitle.textContent = roomLabel(state.room);
     logList.innerHTML = '';
-    var items = chat.slice(-6);
+    var items = chat.slice(-30);
     if (!items.length) {
-      var empty = el('p', 'log-empty', roomLabel(state.room) + ' — 아직 대화가 없어요. 아래에 한 줄 적어 보내 보세요.');
-      logList.appendChild(empty);
+      /* 아직 대화가 없으면 지금 책상 말풍선에 뜬 한마디를 그대로 채워 둔다 */
+      var hello = state.room === 'all' ? MEMBER_IDS : [state.room];
+      hello.forEach(function (id) {
+        var row = el('div', 'log-row');
+        row.setAttribute('data-m', id);
+        row.appendChild(el('span', 'log-who', nameOf(id)));
+        row.appendChild(el('span', 'log-text', state.last[id] || FIRST_LINES[id]));
+        logList.appendChild(row);
+      });
+      if (hello.length === 1) {
+        logList.appendChild(el('p', 'log-empty', roomLabel(state.room) + ' — 아직 대화가 없어요. 아래에 한 줄 적어 보내 보세요.'));
+      }
+      logList.scrollTop = logList.scrollHeight;
       return;
     }
     items.forEach(function (msg) {
@@ -1532,15 +1604,143 @@ img { -webkit-user-drag: none; }
     logList.scrollTop = logList.scrollHeight;
   }
 
-  function setExpanded(v) {
-    state.expanded = !!v;
-    dock.classList.toggle('expanded', state.expanded);
-    btnExpand.setAttribute('aria-expanded', state.expanded ? 'true' : 'false');
-    btnExpand.setAttribute('aria-label', state.expanded ? '최근 대화 접기' : '최근 대화 펼치기');
-    if (state.expanded) renderLog();
+  /* ---------------- Chat panel height: 4줄 기본 노출 · 드래그 리사이즈 ---------------- */
+  var CHAT_DEFAULT = 136;       /* 기본=4줄 분량(px) */
+  var CHAT_TALL_MIN = 250;      /* 이 높이부터 '빠른 한 줄' 칩 표시 */
+  var CHAT_COLLAPSE_SNAP = 44;  /* 이보다 낮게 끌면 접힘(0) */
+  var CHAT_MAX_PCT = 0.58;      /* 화면 높이의 최대 58% */
+  var CHAT_LARGE_PCT = 0.42;    /* '크게' 단계 = 화면 높이의 42% */
+  var CHAT_MIN_STAGE = 280;     /* 사무실·회의실이 가려지지 않게 남기는 최소 높이 */
+
+  function viewportH() { return window.innerHeight || document.documentElement.clientHeight || 844; }
+
+  function chatMaxH() {
+    var vh = viewportH();
+    var topH = topbar ? topbar.getBoundingClientRect().height : 56;
+    var baseH = chatBar.offsetHeight + chipRow.offsetHeight + dockForm.offsetHeight + 10;
+    var capByStage = vh - topH - baseH - CHAT_MIN_STAGE;
+    return Math.max(CHAT_DEFAULT, Math.min(Math.round(vh * CHAT_MAX_PCT), Math.round(capByStage)));
   }
-  btnExpand.addEventListener('click', function () { setExpanded(!state.expanded); });
-  btnLogClose.addEventListener('click', function () { setExpanded(false); });
+  function chatLargeH() {
+    return Math.min(chatMaxH(), Math.round(viewportH() * CHAT_LARGE_PCT));
+  }
+  function chatOpen() { return state.chatH > 0; }
+
+  function applyChatHeight(pref, opts) {
+    opts = opts || {};
+    var maxH = chatMaxH();
+    var want = Math.round(Number(pref));
+    if (!isFinite(want) || want < 0) want = 0;
+    if (opts.snap !== false && want > 0 && want < CHAT_COLLAPSE_SNAP) want = 0;
+    var h = Math.min(want, maxH);
+    state.chatPref = want;
+    state.chatH = h;
+    if (h > 0) state.lastChatH = h;
+    dock.style.setProperty('--chat-h', h + 'px');
+    dock.classList.toggle('chat-collapsed', h <= 0);
+    dock.classList.toggle('chat-tall', h >= CHAT_TALL_MIN);
+    chatGrip.setAttribute('aria-valuemin', '0');
+    chatGrip.setAttribute('aria-valuemax', String(maxH));
+    chatGrip.setAttribute('aria-valuenow', String(h));
+    chatGrip.setAttribute('aria-valuetext', h <= 0 ? '접힘' : '최근 대화 ' + h + 'px');
+    btnExpand.setAttribute('aria-expanded', h > 0 ? 'true' : 'false');
+    btnExpand.setAttribute('aria-label', h > 0 ? '최근 대화 접기' : '최근 대화 펼치기');
+    var large = chatLargeH();
+    var next = h <= 0 ? '펼치기' : (h >= large - 12 ? '접기' : '크게');
+    btnChatSize.textContent = next;
+    btnChatSize.setAttribute('aria-label', h <= 0 ? '최근 대화 펼치기 — 기본 4줄'
+      : (next === '크게' ? '최근 대화 크게 보기' : '최근 대화 접기'));
+    if (h > 0 && opts.render !== false) renderLog();
+    scheduleLayout();
+  }
+
+  function saveChatHeight() { lsSet(K.chatHeight, String(state.chatH)); }
+
+  /* 접기(0) → 기본(4줄) → 크게(42%) → 접기 순환 */
+  function cycleChatSize() {
+    var h = state.chatH;
+    var large = chatLargeH();
+    var next;
+    if (h <= 0) next = Math.min(CHAT_DEFAULT, chatMaxH());
+    else if (h < large - 12) next = large;
+    else next = 0;
+    applyChatHeight(next);
+    saveChatHeight();
+  }
+
+  function openChat() {
+    if (chatOpen()) { renderLog(); return; }
+    applyChatHeight(state.lastChatH > 0 ? state.lastChatH : CHAT_DEFAULT);
+    saveChatHeight();
+  }
+
+  /* 드래그 리사이즈 (포인터 캡처 · 위로 끌면 커짐) + 더블탭 순환 */
+  var chatDrag = null;
+  var lastGripTap = 0;
+
+  chatGrip.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    chatDrag = { id: e.pointerId, y: e.clientY, pref: state.chatPref, moved: false };
+    try { chatGrip.setPointerCapture(e.pointerId); } catch (err) {}
+    dock.classList.add('resizing');
+    e.preventDefault();
+  });
+  chatGrip.addEventListener('pointermove', function (e) {
+    if (!chatDrag || e.pointerId !== chatDrag.id) return;
+    var dy = chatDrag.y - e.clientY;
+    if (!chatDrag.moved && Math.abs(dy) < 4) return;
+    chatDrag.moved = true;
+    applyChatHeight(chatDrag.pref + dy, { snap: false, render: false });
+  });
+  function endChatDrag(e) {
+    if (!chatDrag || (e && e.pointerId !== chatDrag.id)) return;
+    var moved = chatDrag.moved;
+    chatDrag = null;
+    dock.classList.remove('resizing');
+    if (moved) {
+      var h = state.chatH;
+      if (h < CHAT_COLLAPSE_SNAP) h = 0;
+      else if (Math.abs(h - CHAT_DEFAULT) <= 18) h = CHAT_DEFAULT;
+      applyChatHeight(h);
+      saveChatHeight();
+    } else {
+      var now = Date.now();
+      if (now - lastGripTap < 380) { lastGripTap = 0; cycleChatSize(); }
+      else { lastGripTap = now; }
+    }
+  }
+  chatGrip.addEventListener('pointerup', endChatDrag);
+  chatGrip.addEventListener('pointercancel', endChatDrag);
+
+  chatGrip.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      var step = 24;
+      var cur = state.chatH;
+      var next = k === 'ArrowUp' ? (cur <= 0 ? CHAT_DEFAULT : cur + step) : cur - step;
+      if (k === 'ArrowDown' && next < CHAT_COLLAPSE_SNAP) next = 0;
+      applyChatHeight(next);
+      saveChatHeight();
+    } else if (k === 'Home') {
+      e.preventDefault(); applyChatHeight(0); saveChatHeight();
+    } else if (k === 'End') {
+      e.preventDefault(); applyChatHeight(chatLargeH()); saveChatHeight();
+    } else if (k === 'Enter' || k === ' ') {
+      e.preventDefault(); cycleChatSize();
+    }
+  });
+
+  btnExpand.addEventListener('click', function () {
+    if (chatOpen()) {
+      applyChatHeight(0);
+    } else {
+      var back = state.lastChatH > 0 ? Math.min(state.lastChatH, chatMaxH()) : Math.min(CHAT_DEFAULT, chatMaxH());
+      applyChatHeight(back);
+    }
+    saveChatHeight();
+  });
+  btnChatSize.addEventListener('click', cycleChatSize);
 
   /* ---------------- Room chips ---------------- */
   function updateRoomUI() {
@@ -1566,7 +1766,7 @@ img { -webkit-user-drag: none; }
       dockInput.value = ssGet(SS.draft(room)) || '';
     }
     updateRoomUI();
-    if (state.expanded) renderLog();
+    if (state.chatH > 0) renderLog();
   }
 
   chips.forEach(function (c) {
@@ -1586,7 +1786,7 @@ img { -webkit-user-drag: none; }
     var room = state.room;
     addMsg(room, { r: 'me', t: text, ts: Date.now() });
     ssDel(SS.draft(room));
-    if (state.expanded) renderLog();
+    if (state.chatH > 0) renderLog();
 
     if (room === 'all' && MEET_RE.test(text) && !state.meeting) {
       setTimeout(function () { setMeeting(true, true, false); }, 420);
@@ -1600,7 +1800,7 @@ img { -webkit-user-drag: none; }
 
   function deliverReply(room, id, text) {
     addMsg(room, { r: id, t: text, ts: Date.now() });
-    if (state.room === room && state.expanded) renderLog();
+    if (state.room === room && state.chatH > 0) renderLog();
     state.last[id] = text;
     lsSet(K.last(id), text);
     showBubble(id, text, true);
@@ -1645,7 +1845,7 @@ img { -webkit-user-drag: none; }
       if (foundInAll) room = 'all';
       else if (!getChat(id).some(function (m) { return m.r === id && m.t === text; })) room = state.room;
       setRoom(room);
-      setExpanded(true);
+      openChat();
       logList.scrollTop = logList.scrollHeight;
     });
   });
@@ -1701,7 +1901,7 @@ img { -webkit-user-drag: none; }
       if (b) b.setAttribute('aria-label', st.name + ' 말풍선 — 최근 대화 펼치기');
     });
     updateRoomUI();
-    if (rebuildChat && state.expanded) renderLog();
+    if (rebuildChat && state.chatH > 0) renderLog();
   }
 
   custRows.addEventListener('input', function (e) {
@@ -1844,6 +2044,14 @@ img { -webkit-user-drag: none; }
       hotspot.tabIndex = -1;
     }
 
+    /* 최근 대화 높이: 저장된 값(office:v3:chatHeight)이 있으면 그대로, 없으면 기본 4줄 */
+    var savedChat = lsGet(K.chatHeight);
+    var chatInit = CHAT_DEFAULT;
+    if (savedChat !== null && savedChat !== '' && isFinite(Number(savedChat))) {
+      chatInit = Math.max(0, Math.round(Number(savedChat)));
+    }
+    applyChatHeight(chatInit, { snap: false });
+
     layoutStage(false);
     requestAnimationFrame(function () { layoutStage(false); });
     if (!state.meeting) restoreDeskBubbles(false);
@@ -1854,9 +2062,16 @@ img { -webkit-user-drag: none; }
       var ro = new ResizeObserver(function () { layoutStage(false); });
       ro.observe(stageWrap);
     }
-    window.addEventListener('resize', function () { layoutStage(false); });
+    window.addEventListener('resize', function () {
+      /* 화면이 작아지면(키보드 등) 현재 높이를 안전 범위로 다시 맞춘다 — 저장값은 유지 */
+      applyChatHeight(state.chatPref, { snap: false, render: false });
+      layoutStage(false);
+    });
     window.addEventListener('orientationchange', function () {
-      setTimeout(function () { layoutStage(false); }, 260);
+      setTimeout(function () {
+        applyChatHeight(state.chatPref, { snap: false, render: false });
+        layoutStage(false);
+      }, 260);
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { placeBubbles(); });
