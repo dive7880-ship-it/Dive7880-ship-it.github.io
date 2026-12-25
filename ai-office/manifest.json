@@ -1,7 +1,7 @@
 {
   "name": "하나네 AI 사무실",
   "short_name": "AI사무실",
-  "description": "하나·두리·세리·네리가 일하는 따뜻한 원목 스튜디오. 책상·화이트보드·체크리스트·메모장을 한 화면에 담은 설치형 AI 사무실.",
+  "description": "하나·두리·세리·네리와 추가 직원(최대 8명)이 함께 일하는 넓은 AI 사무실. 유리벽 회의실, 작은 말풍선, 미니 채팅 도크, 내장 아바타로 직원 추가·수정·삭제.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/ai-office/",
@@ -10,7 +10,10 @@
   "orientation": "portrait-primary",
   "theme_color": "#d3b086",
   "background_color": "#d3b086",
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
