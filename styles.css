@@ -760,6 +760,37 @@ h1 {
 .price strong { font-size: 20px; font-weight: 900; letter-spacing: -0.03em; }
 .price span { font-size: 11.5px; color: var(--muted-2); font-weight: 600; }
 
+/* kmong link row in product cards */
+
+.card-kmong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f4f8ff;
+  border: 1px solid #dbe6f5;
+}
+.card-kmong-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e6f4ef;
+  color: var(--brand-dark);
+  border: 1px solid rgba(14, 122, 95, 0.22);
+  letter-spacing: -0.01em;
+}
+.card-kmong a {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand-dark);
+  white-space: nowrap;
+}
+.card-kmong a:hover { text-decoration: underline; }
+
 /* kmong band */
 
 .kmong-band {
@@ -794,6 +825,24 @@ h1 {
 }
 .kmong-status .is-done { background: #e6f4ef; color: var(--brand-dark); border-color: rgba(14, 122, 95, 0.22); }
 .kmong-status .is-wait { background: #fff6e5; color: #7a5a14; border-color: #f0d9a8; }
+.kmong-gigs { display: grid; gap: 6px; margin-top: 12px; }
+.kmong-gigs li { font-size: 13px; }
+.kmong-gigs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #dbe6f5;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.kmong-gigs a:hover { border-color: var(--brand); color: var(--brand-dark); text-decoration: none; }
+.kmong-gigs a span { font-weight: 800; color: var(--brand-dark); white-space: nowrap; }
 
 /* features */
 
