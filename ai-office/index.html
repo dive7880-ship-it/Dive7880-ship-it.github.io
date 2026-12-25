@@ -1254,7 +1254,7 @@ img { -webkit-user-drag: none; }
         <summary>메일 앱이 안 열릴 때 — 복사용 초안</summary>
         <textarea id="reportCopy" readonly aria-label="복사용 신고 내용"></textarea>
       </details>
-      <p class="sheet-note">앱 버전(v3.1.0)·화면 크기·지금 모드가 자동으로 함께 적혀요.</p>
+      <p class="sheet-note">앱 버전(v3.2.0)·화면 크기·지금 모드가 자동으로 함께 적혀요.</p>
     </div>
   </div>
   <p class="sheet-foot">내 AI 팀 사무실 v3.2.0 · 베타 — 넓은 사무실 · 유리벽 회의실 · 미니 채팅 · 기본 7인 팀 · 직원 추가</p>
@@ -2034,7 +2034,7 @@ img { -webkit-user-drag: none; }
     layoutRaf = requestAnimationFrame(function () { layoutRaf = 0; layoutStage(false); });
   }
 
-  /* 좌석/회의 자리 앵커 — 기본 4명은 기존 그대로, 추가 직원은 보조 좌석 · 회의실은 원형 분포 */
+  /* 좌석/회의 자리 앵커 — 기존 4명은 책상 그대로, 퍼플·제미·그록은 보조 좌석 · 회의실은 7인 두 줄 배치 / 8인 이상 원형 분포 */
   function deskAnchorFor(m) {
     if (m.builtin) return ANCHORS.desk[m.id];
     return EXTRA_DESK[Math.max(0, Math.min(EXTRA_DESK.length - 1, m.seat))];
@@ -2078,7 +2078,7 @@ img { -webkit-user-drag: none; }
   }
 
   function placeBubbles() {
-    /* 말풍선 겹침 방지(5~8명까지): 위에 있는 것부터 차례로 가장 가까운 빈 자리를 찾는다.
+    /* 말풍선 겹침 방지(7~10명까지): 위에 있는 것부터 차례로 가장 가까운 빈 자리를 찾는다.
        - 다른 말풍선(2px 여유)·다른 캐릭터 몸통(1px 여유)과 겹치면 그 넓이를 큰 벌점으로 계산
        - 위(dy)·좌우(dx)로 조금씩 밀어 '최소 이동 + 겹침 0' 자리를 고른다.
          빈 자리가 없으면 겹침이 가장 적은 자리를 고른다. */
