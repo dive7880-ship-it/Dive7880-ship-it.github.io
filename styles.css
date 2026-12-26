@@ -370,6 +370,10 @@ h1 {
 }
 .hero-head h1 { font-size: clamp(30px, 4.3vw, 48px); }
 .hero-head .lead { margin: 20px auto 0; max-width: 720px; }
+.hero-head .hero-actions { justify-content: center; margin-top: 24px; }
+.hero-cta-note { margin-top: 14px; font-size: 13px; color: var(--muted-2); }
+.hero-cta-note strong { color: var(--ink); }
+.tile-foot-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .hero-track-grid {
   position: relative;
