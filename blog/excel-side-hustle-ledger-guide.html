@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법 (플랫폼 수수료·세무 대비) | 엑셀자동화창안</title>
+<meta name="description" content="9,000원짜리 디지털 상품을 팔아도 통장에 찍히는 돈은 7,050원입니다. 크몽 21.67%, 리틀리 8.69% 같은 플랫폼 수수료를 먼저 분리하고, 거래원장·채널 설정·월별 요약·세무 점검 5개 시트와 SUMIFS 수식으로 1인 부업 순이익 정산표를 설계하는 방법.">
+<meta name="keywords" content="부업 수익 관리 엑셀, N잡 수입 정산표, 프리랜서 장부 엑셀, 디지털 상품 수수료 계산, 크몽 수수료 21.67%, 리틀리 수수료, 1인 부업 세무, 순이익 계산표">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="엑셀자동화창안">
+<link rel="canonical" href="https://dive7880-ship-it.github.io/blog/excel-side-hustle-ledger-guide.html">
+<meta property="og:site_name" content="엑셀자동화창안 × 정하나 AI 룩북">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dive7880-ship-it.github.io/blog/excel-side-hustle-ledger-guide.html">
+<meta property="og:title" content="1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법">
+<meta property="og:description" content="플랫폼 수수료를 판매가에서 먼저 떼고, 남는 순수령액으로 세금을 준비하는 5개 시트 설계법.">
+<meta property="og:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법">
+<meta name="twitter:description" content="크몽 21.67%, 리틀리 8.69% — 수수료를 먼저 분리하는 5개 시트 정산표 설계법.">
+<meta name="twitter:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="theme-color" content="#0e7a5f">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법 (플랫폼 수수료·세무 대비)",
+  "description": "플랫폼 수수료를 판매가에서 먼저 분리하고, 거래원장·채널 설정·월별 요약·세무 점검 시트와 SUMIFS 수식으로 1인 부업 순이익 정산표를 설계하는 방법.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "엑셀자동화창안" },
+  "publisher": { "@type": "Organization", "name": "엑셀자동화창안", "url": "https://dive7880-ship-it.github.io/" },
+  "mainEntityOfPage": "https://dive7880-ship-it.github.io/blog/excel-side-hustle-ledger-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "매출을 수수료를 뺀 금액으로 적어도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 세무 신고에서 매출은 수수료를 빼기 전 판매가 기준으로 잡습니다. 수수료는 별도 경비로 기록해야 매출과 경비가 모두 맞아떨어집니다." } },
+    { "@type": "Question", "name": "9,000원 상품을 팔면 실제로 얼마가 남나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 확인 기준으로 크몽은 실질 수수료 약 21.67%가 적용돼 7,050원, 리틀리는 약 8.69%가 적용돼 8,218원이 남습니다. 수수료율은 정책에 따라 바뀔 수 있으니 판매자센터에서 확인하세요." } },
+    { "@type": "Question", "name": "매달 해야 하는 장부 마감은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "월말에 거래원장을 마감하고, 플랫폼 수수료 세금계산서를 내려받아 보관하며, 순이익과 예상 부가세를 확인하는 세 가지입니다. 간이과세자는 1월 25일까지 부가세 신고, 5월에는 종합소득세 신고를 합니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 보기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="창안 × 하나 무인 허브 홈">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <span class="brand-text">
+        <span class="brand-name">창안 × 하나</span>
+        <span class="brand-sub">2-TRACK 무인 허브 샵</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../#excel">📊 엑셀 템플릿</a>
+      <a href="../#lookbook">✨ AI 룩북 샵</a>
+      <a href="./" aria-current="page">📝 블로그</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 구매</a>
+  </div>
+</header>
+
+<main id="main">
+<article class="article-wrap">
+  <div class="wrap">
+    <div class="article">
+      <header class="article-head">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../">홈</a><span aria-hidden="true">›</span><a href="./">블로그</a><span aria-hidden="true">›</span><span>엑셀·부업</span>
+        </nav>
+        <span class="post-cat post-cat-biz">📊 엑셀·부업</span>
+        <h1>1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법</h1>
+        <p class="article-sub">플랫폼 수수료를 판매가에서 먼저 떼어 내고, 남는 돈으로 세금을 준비하는 5개 시트 구조. 거래원장 열 설계부터 SUMIFS 월별 집계 수식, 부가세·종합소득세 점검표까지 그대로 따라 만들 수 있게 정리했습니다.</p>
+        <div class="article-meta">
+          <span>엑셀자동화창안 편집팀</span>
+          <span>2026.12.26</span>
+          <span>수수료·세무 기준: 2026.12 확인</span>
+          <span>읽는 시간 약 10분</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <p class="disclosure-top">이 글은 일반 정보이며 세무 신고를 대신하지 않습니다. 수수료율과 세법 기준은 2026년 12월에 확인한 값이고, 신고 전에는 국세청(126)이나 세무사 확인을 권합니다. 글 하단에 운영 중인 엑셀 템플릿 링크가 있습니다.</p>
+
+        <nav class="toc" aria-label="목차">
+          <span class="toc-title">이 글에서 확인할 것</span>
+          <ol>
+            <li><a href="#s1">왜 "통장 잔액"이 아니라 "순이익"으로 봐야 하나</a></li>
+            <li><a href="#s2">시트 5개 구조 한눈에 보기</a></li>
+            <li><a href="#s3">거래원장 열 설계와 숨은 수수료</a></li>
+            <li><a href="#s4">채널별 수수료 설정과 SUMIFS 집계</a></li>
+            <li><a href="#s5">세무 대비 시트에 꼭 넣을 항목</a></li>
+            <li><a href="#s6">월말 마감 15분 루틴</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="s1">1. 왜 "통장 잔액"이 아니라 "순이익"으로 봐야 하나</h2>
+        <p>디지털 상품 9,000원짜리를 열 개 팔면 매출은 90,000원이지만, 통장에 그대로 들어오는 돈은 아닙니다. 판매 채널이 가져가는 수수료를 먼저 떼야 합니다. 2026년 12월 판매자센터 기준으로 정리하면 이렇습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>채널</th><th>수수료 구조</th><th>실질 부담</th><th>9,000원 판매 시 실수령</th><th>3만 원 판매 시 실수령</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>크몽</td><td>서비스 이용료 16.4% + 결제망 3.3% + 부가세</td><td>약 21.67%</td><td>7,050원</td><td>23,499원</td></tr>
+              <tr><td>리틀리</td><td>판매 수수료 5% + 카드 2.9% + 부가세</td><td>약 8.69%</td><td>8,218원</td><td>27,393원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">2026년 12월 확인 기준. 누적 판매액·요금제·카드사에 따라 달라지므로 판매자센터에서 재확인하세요.</p>
+        <p>같은 9,000원 상품인데 채널에 따라 실수령이 <strong>1,168원</strong> 차이 납니다. 열 건이면 11,680원, 백 건이면 116,800원입니다. 이 차이를 모른 채 "판매가 × 건수"로만 계산하면, 열심히 팔수록 왜 돈이 안 모이는지 알 수 없습니다. 그래서 정산표의 첫 원칙은 <strong>판매가에서 수수료·실비·환불을 먼저 빼고 순수령액을 남기는 것</strong>입니다.</p>
+
+        <h2 id="s2">2. 시트 5개 구조 한눈에 보기</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>시트</th><th>역할</th><th>핵심 수식·기능</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>① 거래원장</td><td>모든 판매·환불·비용을 한 줄씩 기록</td><td>순수령액 자동 계산, 데이터 유효성 검사</td></tr>
+              <tr><td>② 채널 설정</td><td>채널별 수수료율·결제 수수료 관리</td><td>VLOOKUP/XLOOKUP으로 채널명→수수료율</td></tr>
+              <tr><td>③ 월별 요약</td><td>월 매출·수수료·실비·순이익 집계</td><td>SUMIFS, EOMONTH</td></tr>
+              <tr><td>④ 세무 점검</td><td>부가세·종합소득세·증빙 누락 확인</td><td>조건부 서식, 체크리스트</td></tr>
+              <tr><td>⑤ 대시보드</td><td>이번 달 순이익·이익률·목표 대비</td><td>요약 카드, 월별 차트</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>시트를 하나로 합치지 않는 이유는 <strong>입력하는 곳과 계산하는 곳을 분리</strong>하기 위해서입니다. 거래원장에는 숫자와 날짜만 직접 입력하고, 나머지 시트는 수식으로만 채웁니다. 그래야 나중에 수수료율이 바뀌어도 설정 시트 한 칸만 고치면 전체가 따라옵니다.</p>
+
+        <h2 id="s3">3. 거래원장 열 설계와 숨은 수수료</h2>
+        <p>거래원장의 열은 다음 11개면 충분합니다. 왼쪽부터 입력하는 순서대로 배열하면 손이 덜 움직입니다.</p>
+        <ol>
+          <li><strong>거래일</strong> (날짜 형식)</li>
+          <li><strong>채널</strong> (크몽·리틀리·직판 등 드롭다운)</li>
+          <li><strong>상품·서비스명</strong></li>
+          <li><strong>판매가</strong> (부가세 포함, 환불 시 음수)</li>
+          <li><strong>플랫폼 수수료</strong></li>
+          <li><strong>결제 수수료</strong></li>
+          <li><strong>실비</strong> (배송·소모품·광고비)</li>
+          <li><strong>환불액</strong></li>
+          <li><strong>순수령액</strong> = 판매가 − 플랫폼 수수료 − 결제 수수료 − 실비 − 환불액</li>
+          <li><strong>증빙</strong> (세금계산서·카드내역·이체확인)</li>
+          <li><strong>비고</strong></li>
+        </ol>
+        <p>9번 열 수식은 <code>=IF(D2="","",D2-E2-F2-G2-H2)</code>처럼 쓰고, 오류가 날 자리는 IFERROR로 감쌉니다. 여기서 많이 빠뜨리는 항목이 <strong>결제 수수료와 환불</strong>입니다. 플랫폼 수수료 안에 카드 수수료가 포함된 채널도 있지만, 별도로 빠지는 채널도 있으니 정산 내역서에 찍힌 항목을 그대로 나눠 적는 것이 안전합니다.</p>
+        <div class="callout">
+          <span class="callout-title">환불은 "판매가 음수"가 아니라 별도 열로</span>
+          <p>환불 건은 판매가를 음수로 넣으면 수수료 계산이 꼬입니다. 판매 건과 같은 양수로 적고 환불액 열에만 금액을 넣으면, 매출 총액과 환불액을 각각 따로 볼 수 있어 세무 때 설명하기 쉽습니다.</p>
+        </div>
+
+        <h2 id="s4">4. 채널별 수수료 설정과 SUMIFS 집계</h2>
+        <p>② 채널 설정 시트에는 채널명과 <strong>실질 수수료율</strong>을 적습니다. 예를 들어 크몽 21.67%, 리틀리 8.69%처럼 부가세까지 포함한 최종 비율로 넣어야 원장의 숫자와 맞습니다. 판매가가 정해지면 예상 순수령액을 미리 뽑아 볼 수도 있습니다. 9,000원 상품을 크몽에서 열 건 팔면 매출 90,000원, 수수료 약 19,500원, 순수령 약 70,500원이고, 같은 조건 리틀리는 순수령 약 82,180원입니다.</p>
+        <p>③ 월별 요약 시트의 A열에 그달 1일 날짜를 넣고, 매출 칸에는 다음 형태의 수식을 씁니다.</p>
+        <blockquote>
+          <p><code>=SUMIFS(거래원장!D:D, 거래원장!A:A, "&gt;="&amp;$A2, 거래원장!A:A, "&lt;="&amp;EOMONTH($A2,0))</code></p>
+          <p>같은 방식으로 수수료(E열+F열), 실비(G열), 환불(H열)을 각각 불러오면 월별 순이익이 자동으로 나옵니다.</p>
+        </blockquote>
+        <p>여기에 <strong>이익률</strong>(순이익 ÷ 매출) 열을 하나 붙이면 채널이 늘어났을 때 어느 쪽이 실제로 남는지 바로 보입니다. 수수료율이 낮은 채널이라도 유입이 적으면 순이익은 작습니다. 정산표는 수수료율이 아니라 <strong>순이익 금액</strong>으로 채널을 판단하게 도와줍니다.</p>
+
+        <h2 id="s5">5. 세무 대비 시트에 꼭 넣을 항목</h2>
+        <p>부업 소득도 반복해서 파는 구조라면 사업자등록 대상이 됩니다. 사업 개시일부터 <strong>20일 이내</strong>에 홈택스에서 등록하는 것이 원칙이고, 늦으면 가산세와 매입세액 불공제로 손해가 커집니다. 정산표의 세무 시트에는 다음을 넣습니다.</p>
+        <ul>
+          <li><strong>매출은 수수료 빼기 전 금액</strong>으로 잡고, 플랫폼 수수료는 별도 경비로 기록</li>
+          <li><strong>플랫폼 수수료 세금계산서</strong>를 매월 초에 내려받아 월별 수취 여부 체크</li>
+          <li><strong>간이과세</strong>라면 직전 연도 공급대가 1억 400만 원 미만 대상, 소매업 기준 부가세는 공급대가의 약 1.5% 수준이고 4,800만 원 미만이면 납부 면제(신고는 1월 25일까지)</li>
+          <li><strong>종합소득세</strong>는 매년 5월 31일까지 신고, 매출에서 필요경비를 뺀 금액 기준</li>
+          <li>용역 대가를 받아 <strong>3.3% 원천징수</strong>가 된 경우 그 내역도 매출과 함께 기록</li>
+        </ul>
+        <p>이 내용은 2026년 12월 기준 일반 정보입니다. 업종 코드, 과세 유형, 공제 항목은 개인 상황마다 다르므로 신고 전에 국세청 홈택스 안내나 세무사 상담으로 확인하세요.</p>
+
+        <h2 id="s6">6. 월말 마감 15분 루틴</h2>
+        <ul class="checklist">
+          <li>이번 달 판매·환불 내역을 거래원장에 빠짐없이 옮겨 적었다</li>
+          <li>플랫폼 수수료 세금계산서·정산 내역서를 내려받아 증빙 열에 표시했다</li>
+          <li>월별 요약에서 매출·수수료·실비·순이익·이익률을 확인했다</li>
+          <li>세금·적립금·예비비로 떼어 둘 금액을 정했다</li>
+          <li>다음 달 부가세·소득세 일정을 캘린더에 넣었다</li>
+          <li>원장 파일을 날짜를 붙여 백업했다</li>
+        </ul>
+        <p>장부의 목적은 세금만이 아닙니다. 월말에 숫자를 15분만 정리해도 "이 상품은 남고 저 상품은 안 남는다"는 판단이 보입니다. 판매가를 정할 때도 수수료를 먼저 빼고 남는 금액을 기준으로 잡으면, 싸게 팔수록 손해 보는 구조를 피할 수 있습니다.</p>
+
+        <h2 id="faq">7. 자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>매출을 수수료를 뺀 금액으로 적어도 되나요?</summary>
+            <p>안 됩니다. 세무 신고에서 매출은 수수료를 빼기 전 판매가 기준으로 잡고, 수수료는 별도 경비로 기록해야 매출과 경비가 모두 맞아떨어집니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>수수료율이 바뀌면 시트를 다 고쳐야 하나요?</summary>
+            <p>아니요. 채널 설정 시트의 숫자만 바꾸면 원장의 예상 수수료와 월별 요약이 자동으로 갱신되게 설계하면 됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>구글 스프레드시트로 옮겨 써도 되나요?</summary>
+            <p>SUMIFS·EOMONTH·IFERROR는 스프레드시트에서도 대부분 그대로 동작합니다. 다만 드롭다운 서식과 조건부 서식 모양은 일부 달라질 수 있습니다.</p>
+          </details>
+        </div>
+
+        <aside class="sources">
+          <h2>확인한 자료와 출처</h2>
+          <ul>
+            <li>크몽 판매 수수료 정책: <a href="https://kmong.com/support/expert-center/posts/751" target="_blank" rel="noopener nofollow">kmong.com/support/expert-center/posts/751</a></li>
+            <li>리틀리 수수료·정산 안내: <a href="https://start.litt.ly/blog/online-selling-automation-guide" target="_blank" rel="noopener nofollow">start.litt.ly</a></li>
+            <li>국세청 홈택스(사업자등록·부가세·종합소득세): <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener nofollow">hometax.go.kr</a></li>
+            <li>국세청 대표 상담 126(세무 확인용)</li>
+          </ul>
+        </aside>
+
+        <div class="related">
+          <h2>이어 읽으면 좋은 글</h2>
+          <div class="related-list">
+            <a href="unmanned-online-income-comparison-2026.html">장기 출장·해외 체류자를 위한 100% 무인 온라인 수익 모델 5가지 현실 비교 <span>읽기 →</span></a>
+            <a href="ai-blog-adsense-vs-adpost-2026.html">2026 구글 애드센스 vs 네이버 애드포스트 현실 비교 <span>읽기 →</span></a>
+          </div>
+        </div>
+
+        <div class="article-cta">
+          <h2>이 설계를 그대로 만든 1인 부업 정산 엑셀</h2>
+          <p>매출 100건·지출 100건을 입력하면 채널별 수수료, 월별 순이익, 세무 점검까지 자동으로 채워지는 4시트·897수식 템플릿입니다. 리틀리 9,900원 / 크몽 9,000원.</p>
+          <div class="cta-actions">
+            <a class="btn btn-light" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리에서 보기</a>
+            <a class="btn btn-ghost-light" href="https://kmong.com/gig/938296" target="_blank" rel="noopener">크몽 서비스 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <div>
+        <p class="footer-name">엑셀자동화창안 × 정하나 AI 룩북</p>
+        <p class="footer-desc">여행·부업 엑셀 자동화 템플릿 &amp; AI 가상 모델 룩북·쇼핑 큐레이션</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="./">블로그 홈</a>
+      <a href="../">허브 샵 홈</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+      <a href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 스토어</a>
+      <a href="https://kmong.com/@엑셀자동화창안" target="_blank" rel="noopener">크몽 프로필</a>
+      <a href="https://github.com/dive7880-ship-it" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p><strong>안내</strong> · 이 글은 2026년 12월 기준 일반 정보이며 세무 신고를 대신하지 않습니다. 수수료·세법은 바뀔 수 있으니 신고 전 국세청이나 세무사 확인을 권합니다.</p>
+    <p>본문 하단의 상품 링크는 운영 중인 리틀리·크몽 스토어로 연결됩니다. 현재 광고·제휴 수수료는 없습니다.</p>
+    <p class="copyright">© 2026 엑셀자동화창안 · 정하나</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -16,6 +16,11 @@
 | `assets/hub.js` | 스크롤 위치에 따라 상단 트랙 탭 활성 상태 표시 |
 | `assets/` | 엑셀 시트 캡처, 룩북 상품 이미지(`curation-*.jpg`), 정하나 프로필(`hana-portrait.jpg`), AI 크루 모델 이미지(`model-seoyeon.jpg`·`model-doyun.jpg`·`model-jiwoo.jpg`, 480×600), OG 이미지, 파비콘 |
 | `robots.txt`, `sitemap.xml` | 검색·AI 크롤러용 |
+| `blog/index.html` | 블로그 목록(카테고리 필터: 여행·정산 / 엑셀·부업 / AI·자동화), 정보글 5편 카드 |
+| `blog/*.html` | 애드센스용 독창 정보글 5편(여행 경비 비교·TDAC·엑셀 정산표·무인 수익 비교·애드센스 vs 애드포스트) |
+| `about.html`, `privacy.html`, `contact.html` | 애드센스 심사용 신뢰 페이지(소개·개인정보처리방침·문의) |
+| `assets/pages.css`, `assets/blog.js` | 블로그·신뢰 페이지 공통 스타일과 카테고리 필터 |
+| `../blog-drafts/` | 위 글 5편의 마크다운·HTML 백업(티스토리·Blogger 이전용, 사이트 밖) |
 
 ## 쿠팡 파트너스 링크 교체 방법
 
