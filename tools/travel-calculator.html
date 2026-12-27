@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외여행 다통화 경비·더치페이 계산기 (엔화·동·바트 8개 통화) | 엑셀자동화창안</title>
+<meta name="description" content="엔화·동·바트·달러 등 8개 통화로 쓴 해외여행 경비를 원화로 환산하고, 참여자별 낸 돈·부담액·차액과 최소 송금 안내를 바로 계산하는 무료 계산기. 환율 직접 수정·청구확정(KRW)·카톡용 요약 복사 지원, 서버 없이 브라우저에서만 계산합니다.">
+<meta name="keywords" content="해외여행 경비 계산기, 다통화 여행 계산기, 더치페이 계산기, 엔화 환율 계산기, 동 환율 계산기, 바트 환율 계산기, 여행 경비 정산, JPY VND THB 환율 계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="엑셀자동화창안">
+<link rel="canonical" href="https://dive7880-ship-it.github.io/tools/travel-calculator.html">
+<meta property="og:site_name" content="엑셀자동화창안 × 정하나 AI 룩북">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dive7880-ship-it.github.io/tools/travel-calculator.html">
+<meta property="og:title" content="해외여행 다통화 경비·더치페이 계산기 (8개 통화)">
+<meta property="og:description" content="엔화·동·바트 등 8개 통화 여행 경비를 원화로 환산하고 참여자별 차액·최소 송금 안내를 바로 계산합니다.">
+<meta property="og:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="해외여행 다통화 경비·더치페이 계산기 (8개 통화)">
+<meta name="twitter:description" content="엔화·동·바트 등 8개 통화 여행 경비를 원화로 환산하고 참여자별 차액·최소 송금 안내를 바로 계산합니다.">
+<meta name="twitter:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="theme-color" content="#0e7a5f">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "해외여행 다통화 경비·더치페이 계산기",
+  "url": "https://dive7880-ship-it.github.io/tools/travel-calculator.html",
+  "description": "엔화(JPY)·동(VND)·바트(THB)·달러(USD)·유로(EUR)·위안(CNY)·대만달러(TWD)·원화(KRW) 8개 통화 여행 경비를 원화로 환산하고 참여자별 낸 돈·부담액·차액과 최소 송금 안내를 계산하는 무료 웹 도구.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "browserRequirements": "JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": { "@type": "Organization", "name": "엑셀자동화창안", "url": "https://dive7880-ship-it.github.io/" },
+  "publisher": { "@type": "Organization", "name": "엑셀자동화창안", "url": "https://dive7880-ship-it.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 보기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="창안 × 하나 무인 허브 홈">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <span class="brand-text">
+        <span class="brand-name">창안 × 하나</span>
+        <span class="brand-sub">2-TRACK 무인 허브 샵</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../#excel">📊 엑셀 템플릿</a>
+      <a href="../#lookbook">✨ AI 룩북 샵</a>
+      <a href="../blog/">📝 블로그</a>
+      <a href="./" aria-current="page">🧮 무료 계산기</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 구매</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <nav class="crumbs" aria-label="현재 위치">
+      <a href="../">홈</a><span aria-hidden="true">›</span><a href="./">무료 계산기</a><span aria-hidden="true">›</span><span>다통화 여행 계산기</span>
+    </nav>
+    <span class="post-cat post-cat-travel">🧮 무료 계산기</span>
+    <h1>해외여행 다통화 경비·더치페이 계산기</h1>
+    <p class="lead">엔화·동·바트 등 <strong>8개 통화</strong>로 쓴 여행 경비를 원화로 한 번에 환산하고, <strong>참여자별 낸 돈·부담액·차액</strong>과 <strong>최소 송금 안내</strong>까지 바로 계산합니다. 환율은 직접 고칠 수 있고, 입력한 내용은 서버로 전송되지 않고 이 브라우저에만 저장됩니다.</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="wrap tool-wrap">
+
+    <div class="calc-card">
+      <p class="rate-notice">⚠️ 예시 환율은 참고용 가정 예시입니다. 실제 환전·카드 청구 전 직접 수정해 주세요.</p>
+
+      <div class="calc-controls">
+
+        <details class="rate-card" id="rateCard" open>
+          <summary class="rate-summary">
+            <span class="rate-summary-main"><span class="calc-step">1</span>환율 설정 · 8개 통화</span>
+            <span class="rate-summary-note">JPY·VND는 100단위 기준 · KRW는 환산 없음</span>
+          </summary>
+          <div class="rate-body">
+            <p class="rate-hint"><strong>JPY(일본 엔)와 VND(베트남 동)는 100단위 기준</strong>입니다 — 예: 100엔 = 910원, 100동 = 5.5원. 나머지 통화는 1단위 기준입니다. 값을 바꾸면 결과가 바로 다시 계산됩니다.</p>
+            <div class="rate-grid" id="rateGrid">
+              <div class="rate-item">
+                <label class="rate-label" for="rate-JPY"><strong>일본 엔 (JPY)</strong><span class="unit-badge">100엔당</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-JPY" class="rate-input" data-rate="JPY" type="text" inputmode="decimal" autocomplete="off" value="910">
+                  <span class="rate-unit">원 / 100엔</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-VND"><strong>베트남 동 (VND)</strong><span class="unit-badge">100동당</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-VND" class="rate-input" data-rate="VND" type="text" inputmode="decimal" autocomplete="off" value="5.5">
+                  <span class="rate-unit">원 / 100동</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-THB"><strong>태국 바트 (THB)</strong><span class="unit-badge">1단위</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-THB" class="rate-input" data-rate="THB" type="text" inputmode="decimal" autocomplete="off" value="40">
+                  <span class="rate-unit">원 / 1바트</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-USD"><strong>미국 달러 (USD)</strong><span class="unit-badge">1단위</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-USD" class="rate-input" data-rate="USD" type="text" inputmode="decimal" autocomplete="off" value="1400">
+                  <span class="rate-unit">원 / 1달러</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-EUR"><strong>유럽 유로 (EUR)</strong><span class="unit-badge">1단위</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-EUR" class="rate-input" data-rate="EUR" type="text" inputmode="decimal" autocomplete="off" value="1500">
+                  <span class="rate-unit">원 / 1유로</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-CNY"><strong>중국 위안 (CNY)</strong><span class="unit-badge">1단위</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-CNY" class="rate-input" data-rate="CNY" type="text" inputmode="decimal" autocomplete="off" value="195">
+                  <span class="rate-unit">원 / 1위안</span>
+                </div>
+              </div>
+              <div class="rate-item">
+                <label class="rate-label" for="rate-TWD"><strong>대만 달러 (TWD)</strong><span class="unit-badge">1단위</span></label>
+                <div class="rate-input-wrap">
+                  <input id="rate-TWD" class="rate-input" data-rate="TWD" type="text" inputmode="decimal" autocomplete="off" value="43">
+                  <span class="rate-unit">원 / 1대만달러</span>
+                </div>
+              </div>
+              <div class="rate-item rate-item-fixed">
+                <span class="rate-label"><strong>한국 원 (KRW)</strong><span class="unit-badge unit-badge-fixed">고정</span></span>
+                <div class="rate-fixed-value">₩ 1원 = 1원 <small>환산 없음 (환율을 곱하지 않음)</small></div>
+              </div>
+            </div>
+            <p class="rate-fallback" id="rateFallbackNote" hidden>값이 비었거나 올바르지 않은 통화는 예시 환율을 적용했습니다.</p>
+            <div class="rate-actions">
+              <button type="button" class="btn-soft" id="resetRatesBtn">예시 환율로 되돌리기</button>
+            </div>
+          </div>
+        </details>
+
+        <fieldset class="calc-field travel-people-field">
+          <legend><span class="calc-step">2</span>참여자 이름 <span class="field-count" id="peopleCountHint">2 / 6명</span></legend>
+          <div class="people-editor" id="peopleEditor"></div>
+          <div class="people-actions">
+            <button type="button" class="btn-soft" id="addPersonBtn">+ 참여자 추가</button>
+            <span class="calc-hint">이름을 눌러 바꿀 수 있습니다 (최대 6명 · 최소 2명). 이름을 바꾸면 결제자·부담자 표시도 함께 바뀝니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="calc-field travel-exp-field">
+          <legend><span class="calc-step">3</span>지출 항목 <span class="field-count" id="rowLimitHint">3 / 50행</span></legend>
+          <div class="exp-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="addRowBtn">+ 지출 항목 추가</button>
+            <button type="button" class="btn-soft" id="loadExampleBtn">예시 불러오기</button>
+            <button type="button" class="btn-soft btn-soft-danger" id="resetAllBtn" title="지출 항목을 모두 비웁니다 (환율·참여자 이름은 유지)">전체 초기화</button>
+          </div>
+          <p class="calc-hint exp-hint">통화를 고르면 환율이 적용되고 <strong>현지 금액</strong>이 원화로 환산됩니다. 카드 실제 청구액을 알면 <strong>청구확정(KRW)</strong>에 적어 주세요(해외결제 수수료·DCC 차이 보정). 통화 드롭다운은 <strong>JPY가 맨 위 기본값</strong>입니다.</p>
+          <div class="expense-list" id="expenseList"></div>
+        </fieldset>
+
+      </div>
+
+      <div id="result" class="calc-result" aria-live="polite"></div>
+    </div>
+
+    <p class="disclaimer-box"><strong>면책 고지</strong> · 이 계산기는 2026-12-27 기준 일반 안내용 참고 도구이며, 표시된 환율은 참고용 가정 예시입니다. 실제 환율·환전 수수료·카드 해외결제 수수료·DCC는 은행·카드사·환전소에 따라 달라지므로 결제 전에 직접 확인하세요. 이 계산기는 세무·법률·금융 자문이 아닙니다.</p>
+
+    <p class="dcc-note">💳 <strong>해외 카드 결제 시에는 원화 결제(DCC) 대신 현지 통화 결제를 권장합니다</strong> — 현지 통화가 아닌 원화로 결제하면 DCC·수수료로 <strong>3~8% 추가 수수료</strong>가 붙을 수 있습니다(금융감독원 안내 기준). 카드 실제 청구액을 알면 각 항목의 <strong>청구확정(KRW)</strong>에 적으면 그 금액으로 정산됩니다.</p>
+
+    <section class="calc-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">계산 기준과 가정</h2>
+      <ul>
+        <li><strong>8개 통화 기준단위:</strong> JPY(일본 엔)·VND(베트남 동)는 <strong>100단위</strong>(100엔=910원, 100동=5.5원), THB(태국 바트)·USD(미국 달러)·EUR(유럽 유로)·CNY(중국 위안)·TWD(대만 달러)·KRW(한국 원)는 <strong>1단위</strong> 기준입니다. 예시 환율은 2026-12-27 기준 참고용 가정 예시이며 실제 환율과 다를 수 있습니다.</li>
+        <li><strong>원화 환산:</strong> 현지 금액 × 환율 ÷ 기준단위를 원 단위로 반올림합니다(예: 3,000엔 × 910 ÷ 100 = 27,300원). KRW는 환율을 곱하지 않고 입력 금액을 그대로 씁니다.</li>
+        <li><strong>청구확정(KRW):</strong> 값이 있으면 자동 환산 대신 그 금액으로 집계합니다(0원도 유효). 해외결제 수수료·DCC·결제일 환율 차이를 실제 카드 청구액으로 보정할 때 쓰세요. 숫자가 아닌 값은 무시하고 자동 환산을 사용합니다.</li>
+        <li><strong>부담액 나누기:</strong> 각 항목의 부담자 체크된 참여자에게 똑같이 나눕니다. 나누어떨어지지 않는 1원 단위 단수는 부담자 순서대로 1원씩 배분해 부담액 합계가 정확히 그 항목의 원화 금액과 같도록 했습니다.</li>
+        <li><strong>부담자 0명·빈 입력:</strong> 부담자를 아무도 고르지 않은 항목은 결제자 본인 부담으로 처리하고 결과에 안내를 표시합니다. 현지 금액이 비었거나 0원·음수·문자인 항목은 계산에서 제외합니다.</li>
+        <li><strong>차액과 검산:</strong> 차액 = 낸 돈 − 부담액(+면 받을 돈, −면 보낼 돈). 전체 차액의 합계는 항상 0원이며, 결과 상단의 <strong>SUM(차액)=0 ✓ OK</strong> 배지로 확인할 수 있습니다. 최소 송금 안내는 보낼 사람과 받을 사람을 가장 큰 금액끼리 맞춰 최소 건수로 정리합니다.</li>
+        <li><strong>저장·개인정보:</strong> 입력한 환율·참여자 이름·지출 항목은 이 브라우저의 로컬 저장소(localStorage)에만 저장되며 서버·외부 API로 전송되지 않습니다. 다른 기기·브라우저와 자동으로 공유되지 않고, 같은 기기에서 다시 열면 이어서 쓸 수 있습니다.</li>
+        <li><strong>한도:</strong> 지출 항목은 최대 50행, 참여자는 최대 6명(최소 2명)까지입니다.</li>
+      </ul>
+    </section>
+
+    <div class="tool-cta">
+      <h2>여행 경비, 엑셀 시트로 여행 전·중에도 정리하고 싶다면</h2>
+      <p><strong>엑셀자동화창안</strong>의 해외여행 다통화 경비 정산 엑셀입니다. 통화별 자동 환산·청구확정(KRW)·최대 6인 정산을 담은 <strong>다통화 8종 시트 7,900원</strong>, 일정·숙소·현지 체크리스트까지 담은 <strong>태국 시트 4,900원</strong>, 기존 <strong>3종 묶음 11,900원</strong>. 리틀리 스토어에서 <strong>무료 라이트판</strong>으로 먼저 써 볼 수 있습니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 스토어 보기 · 무료 라이트판 / 다통화 8종 시트 7,900원 / 태국 시트 4,900원 / 3종 묶음 11,900원</a>
+      </div>
+      <p class="cta-fine">결제는 리틀리 스토어에서 진행되며, 이 계산기 이용에는 비용이 들지 않습니다. 이 계산기는 엑셀 시트와 별개로 무료로 쓰는 웹 도구입니다.</p>
+    </div>
+
+    <nav class="tool-related" aria-label="관련 글과 도구">
+      <h2>여행 준비와 정산, 더 살펴보기</h2>
+      <div class="tool-related-list">
+        <a href="../blog/thailand-trip-prep-guide.html">태국 여행 준비 가이드 — TDAC·환전·동선·면세한도 순서 <span>허브 가이드 보기 →</span></a>
+        <a href="../blog/thailand-year-end-budget-comparison.html">연말 부산↔방콕·파타야 항공+호텔 묶음 vs 따로 예약 실전 비교 <span>읽기 →</span></a>
+        <a href="../blog/thailand-return-duty-free-800-2026.html">태국 여행 귀국 면세한도 2026: 800달러·술 2L·자진신고 30% 감면 <span>읽기 →</span></a>
+        <a href="./">무료 계산기 도구 모음 <span>도구 목록 →</span></a>
+      </div>
+    </nav>
+
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <div>
+        <p class="footer-name">엑셀자동화창안 × 정하나 AI 룩북</p>
+        <p class="footer-desc">여행·부업 엑셀 자동화 템플릿 &amp; AI 가상 모델 룩북·쇼핑 큐레이션</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="./">무료 계산기</a>
+      <a href="../blog/">블로그 홈</a>
+      <a href="../">허브 샵 홈</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+      <a href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 스토어</a>
+      <a href="https://kmong.com/@엑셀자동화창안" target="_blank" rel="noopener">크몽 프로필</a>
+      <a href="https://github.com/dive7880-ship-it" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p><strong>안내</strong> · 이 계산기는 2026-12-27 기준 일반 안내용 참고 도구이며, 표시된 환율은 참고용 가정 예시입니다. 실제 환전·카드 청구 금액과 다를 수 있으니 결제 전 은행·카드사·환전소에서 확인하세요.</p>
+    <p>본문 하단의 상품 링크는 운영 중인 리틀리 스토어로 연결됩니다. 현재 광고·제휴 수수료는 없습니다.</p>
+    <p class="copyright">© 2026 엑셀자동화창안 · 정하나</p>
+  </div>
+</footer>
+
+<script src="travel-calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TC = window.TravelCalc;
+  var STORAGE_KEY = 'travelCalc.v1';
+
+  var rateGrid = document.getElementById('rateGrid');
+  var rateFallbackNote = document.getElementById('rateFallbackNote');
+  var resetRatesBtn = document.getElementById('resetRatesBtn');
+  var peopleEditor = document.getElementById('peopleEditor');
+  var peopleCountHint = document.getElementById('peopleCountHint');
+  var addPersonBtn = document.getElementById('addPersonBtn');
+  var expenseList = document.getElementById('expenseList');
+  var addRowBtn = document.getElementById('addRowBtn');
+  var loadExampleBtn = document.getElementById('loadExampleBtn');
+  var resetAllBtn = document.getElementById('resetAllBtn');
+  var rowLimitHint = document.getElementById('rowLimitHint');
+  var resultEl = document.getElementById('result');
+
+  var seq = 0;
+  function newId() { seq += 1; return 'r' + Date.now().toString(36) + '_' + seq; }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
+  }
+  function won(n) { return TC.fmtFixed(n, 0) + '원'; }
+  function personName(i) { return state.participants[i] || ('참여자 ' + (i + 1)); }
+
+  function defaultRatesCopy() {
+    var out = {};
+    for (var k in TC.DEFAULT_RATES) {
+      if (Object.prototype.hasOwnProperty.call(TC.DEFAULT_RATES, k)) out[k] = TC.DEFAULT_RATES[k];
+    }
+    return out;
+  }
+
+  function allSharers() {
+    var arr = [];
+    for (var i = 0; i < state.participants.length; i++) arr.push(i);
+    return arr;
+  }
+
+  function freshDefaultState() {
+    return {
+      rates: defaultRatesCopy(),
+      participants: ['A', 'B'],
+      expenses: TC.DEFAULT_EXPENSES.map(function (e) {
+        return { id: newId(), memo: e.memo, currency: e.currency, amount: String(e.amount), payer: e.payer, sharers: e.sharers.slice(), billedKrw: '' };
+      })
+    };
+  }
+
+  function normalizeState(data) {
+    var out = { rates: defaultRatesCopy(), participants: ['A', 'B'], expenses: [] };
+    if (data && data.rates && typeof data.rates === 'object') {
+      for (var k in out.rates) {
+        if (Object.prototype.hasOwnProperty.call(out.rates, k) && data.rates[k] !== undefined && data.rates[k] !== null) out.rates[k] = data.rates[k];
+      }
+    }
+    out.participants = TC.sanitizeParticipants(data && data.participants);
+    var exps = data && Array.isArray(data.expenses) ? data.expenses.slice(0, TC.MAX_ROWS) : [];
+    for (var i = 0; i < exps.length; i++) {
+      var e = exps[i] || {};
+      var cur = String(e.currency || 'JPY').toUpperCase();
+      if (!TC.CURRENCY_MAP[cur]) cur = 'JPY';
+      var payer = Number(e.payer);
+      if (!isFinite(payer) || Math.floor(payer) !== payer || payer < 0 || payer >= out.participants.length) payer = 0;
+      var sharers = [];
+      if (Array.isArray(e.sharers)) {
+        for (var s = 0; s < e.sharers.length; s++) {
+          var si = Number(e.sharers[s]);
+          if (isFinite(si) && Math.floor(si) === si && si >= 0 && si < out.participants.length && sharers.indexOf(si) < 0) sharers.push(si);
+        }
+      }
+      sharers.sort(function (a, b) { return a - b; });
+      out.expenses.push({
+        id: e.id ? String(e.id) : newId(),
+        memo: e.memo ? String(e.memo).slice(0, 60) : '',
+        currency: cur,
+        amount: e.amount === null || e.amount === undefined ? '' : String(e.amount).slice(0, 18),
+        payer: payer,
+        sharers: sharers,
+        billedKrw: e.billedKrw === null || e.billedKrw === undefined ? '' : String(e.billedKrw).slice(0, 18)
+      });
+    }
+    return out;
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return normalizeState(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, rates: state.rates, participants: state.participants, expenses: state.expenses }));
+    } catch (e) { /* 저장이 막힌 브라우저(시크릿 모드 등)에서는 저장 없이 계속 동작 */ }
+  }
+
+  var state = loadState() || freshDefaultState();
+  var lastResult = null;
+
+  // ---------- 환율 ----------
+  function rateInputs() { return rateGrid.querySelectorAll('input[data-rate]'); }
+
+  function renderRates() {
+    var inputs = rateInputs();
+    for (var i = 0; i < inputs.length; i++) {
+      var code = inputs[i].getAttribute('data-rate');
+      var v = state.rates[code];
+      inputs[i].value = (v === undefined || v === null) ? String(TC.DEFAULT_RATES[code]) : String(v);
+      inputs[i].classList.remove('rate-invalid');
+    }
+  }
+
+  function updateRateHints(r) {
+    var inputs = rateInputs();
+    var any = false;
+    for (var i = 0; i < inputs.length; i++) {
+      var code = inputs[i].getAttribute('data-rate');
+      var fb = !!(r.rateFallback && r.rateFallback[code]);
+      inputs[i].classList.toggle('rate-invalid', fb);
+      if (fb) any = true;
+    }
+    rateFallbackNote.hidden = !any;
+  }
+
+  rateGrid.addEventListener('input', function (e) {
+    var code = e.target.getAttribute('data-rate');
+    if (!code) return;
+    state.rates[code] = e.target.value;
+    recompute();
+  });
+
+  resetRatesBtn.addEventListener('click', function () {
+    state.rates = defaultRatesCopy();
+    renderRates();
+    recompute();
+  });
+
+  // ---------- 참여자 ----------
+  function renderPeople() {
+    var html = '';
+    var canRemove = state.participants.length > TC.MIN_PARTICIPANTS;
+    for (var i = 0; i < state.participants.length; i++) {
+      html += '<span class="person-chip">';
+      html += '<input class="person-name" type="text" maxlength="12" data-person="' + i + '" value="' + esc(state.participants[i]) + '" placeholder="이름" aria-label="참여자 ' + (i + 1) + ' 이름">';
+      if (canRemove) html += '<button type="button" class="person-remove" data-person="' + i + '" aria-label="참여자 ' + (i + 1) + ' 삭제" title="참여자 삭제">×</button>';
+      html += '</span>';
+    }
+    peopleEditor.innerHTML = html;
+    addPersonBtn.disabled = state.participants.length >= TC.MAX_PARTICIPANTS;
+    peopleCountHint.textContent = state.participants.length + ' / ' + TC.MAX_PARTICIPANTS + '명' + (state.participants.length >= TC.MAX_PARTICIPANTS ? ' · 최대 인원' : ' · 추가 가능');
+  }
+
+  function nextPersonName() {
+    var letters = 'ABCDEF';
+    // 새 참여자는 현재 인원 순서에 해당하는 기본 이름부터 (예: 3번째 → C). 이미 쓰면 다음 알파벳.
+    for (var i = state.participants.length; i < letters.length; i++) {
+      if (state.participants.indexOf(letters.charAt(i)) < 0) return letters.charAt(i);
+    }
+    for (var j = 0; j < letters.length; j++) {
+      if (state.participants.indexOf(letters.charAt(j)) < 0) return letters.charAt(j);
+    }
+    return '참여자 ' + (state.participants.length + 1);
+  }
+
+  function addPerson() {
+    if (state.participants.length >= TC.MAX_PARTICIPANTS) return;
+    state.participants.push(nextPersonName());
+    renderPeople();
+    renderRows();
+    recompute();
+  }
+
+  function removePerson(idx) {
+    if (state.participants.length <= TC.MIN_PARTICIPANTS) return;
+    if (!(idx >= 0 && idx < state.participants.length)) return;
+    state.participants.splice(idx, 1);
+    for (var i = 0; i < state.expenses.length; i++) {
+      var r = state.expenses[i];
+      if (r.payer === idx) r.payer = 0;
+      else if (r.payer > idx) r.payer -= 1;
+      var next = [];
+      for (var s = 0; s < r.sharers.length; s++) {
+        var si = r.sharers[s];
+        if (si === idx) continue;
+        next.push(si > idx ? si - 1 : si);
+      }
+      next.sort(function (a, b) { return a - b; });
+      r.sharers = next;
+    }
+    renderPeople();
+    renderRows();
+    recompute();
+  }
+
+  function refreshPeopleLabels() {
+    var selects = expenseList.querySelectorAll('select[data-field="payer"]');
+    for (var i = 0; i < selects.length; i++) {
+      var opts = selects[i].options;
+      for (var o = 0; o < opts.length; o++) {
+        var pidx = Number(opts[o].value);
+        opts[o].textContent = personName(pidx);
+      }
+    }
+    var chips = expenseList.querySelectorAll('.sharer-chip input[data-person]');
+    for (var c = 0; c < chips.length; c++) {
+      var p = Number(chips[c].getAttribute('data-person'));
+      var span = chips[c].nextElementSibling;
+      if (span) span.textContent = personName(p);
+    }
+  }
+
+  peopleEditor.addEventListener('input', function (e) {
+    if (!e.target.classList.contains('person-name')) return;
+    var idx = Number(e.target.getAttribute('data-person'));
+    if (!(idx >= 0 && idx < state.participants.length)) return;
+    state.participants[idx] = e.target.value.slice(0, 12);
+    refreshPeopleLabels();
+    recompute();
+  });
+
+  peopleEditor.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.person-remove') : null;
+    if (!btn) return;
+    removePerson(Number(btn.getAttribute('data-person')));
+  });
+
+  addPersonBtn.addEventListener('click', addPerson);
+
+  // ---------- 지출 행 ----------
+  function currencyOptions(selected) {
+    var html = '';
+    for (var i = 0; i < TC.CURRENCIES.length; i++) {
+      var c = TC.CURRENCIES[i];
+      html += '<option value="' + c.code + '"' + (c.code === selected ? ' selected' : '') + '>' + c.code + ' · ' + esc(c.name) + '</option>';
+    }
+    return html;
+  }
+
+  function payerOptions(selected) {
+    var html = '';
+    for (var i = 0; i < state.participants.length; i++) {
+      html += '<option value="' + i + '"' + (i === selected ? ' selected' : '') + '>' + esc(personName(i)) + '</option>';
+    }
+    return html;
+  }
+
+  function sharerChecks(row) {
+    var html = '';
+    for (var i = 0; i < state.participants.length; i++) {
+      var checked = row.sharers.indexOf(i) >= 0;
+      html += '<label class="sharer-chip"><input type="checkbox" data-field="sharer" data-id="' + row.id + '" data-person="' + i + '"' + (checked ? ' checked' : '') + '><span>' + esc(personName(i)) + '</span></label>';
+    }
+    return html;
+  }
+
+  function renderRows() {
+    var html = '';
+    for (var i = 0; i < state.expenses.length; i++) {
+      var r = state.expenses[i];
+      var no = i + 1;
+      html += '<div class="exp-row" data-id="' + r.id + '">';
+      html += '<div class="exp-head">';
+      html += '<span class="exp-no">' + no + '</span>';
+      html += '<span class="exp-krw exp-krw-idle" data-krw="' + r.id + '">—</span>';
+      html += '<button type="button" class="row-del" data-act="del" data-id="' + r.id + '" aria-label="' + no + '번 지출 항목 삭제">삭제</button>';
+      html += '</div>';
+      html += '<div class="exp-fields">';
+      html += '<div class="exp-f exp-f-memo"><label class="exp-label" for="memo-' + r.id + '">날짜 / 메모</label>';
+      html += '<input id="memo-' + r.id + '" class="exp-input" data-field="memo" data-id="' + r.id + '" type="text" maxlength="60" autocomplete="off" placeholder="예: 도쿄 라멘 (12/28)" value="' + esc(r.memo) + '"></div>';
+      html += '<div class="exp-f exp-f-cur"><label class="exp-label" for="cur-' + r.id + '">통화</label>';
+      html += '<select id="cur-' + r.id + '" class="exp-input" data-field="currency" data-id="' + r.id + '">' + currencyOptions(r.currency) + '</select></div>';
+      html += '<div class="exp-f exp-f-amt"><label class="exp-label" for="amt-' + r.id + '">현지 금액</label>';
+      html += '<input id="amt-' + r.id + '" class="exp-input exp-amt" data-field="amount" data-id="' + r.id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3000" value="' + esc(r.amount) + '"></div>';
+      html += '<div class="exp-f exp-f-payer"><label class="exp-label" for="payer-' + r.id + '">결제자</label>';
+      html += '<select id="payer-' + r.id + '" class="exp-input" data-field="payer" data-id="' + r.id + '">' + payerOptions(r.payer) + '</select></div>';
+      html += '<div class="exp-f exp-f-billed"><label class="exp-label" for="billed-' + r.id + '">청구확정(KRW) <span class="opt">선택</span></label>';
+      html += '<input id="billed-' + r.id + '" class="exp-input exp-billed" data-field="billedKrw" data-id="' + r.id + '" type="text" inputmode="numeric" autocomplete="off" placeholder="카드 청구액" value="' + esc(r.billedKrw) + '"></div>';
+      html += '</div>';
+      html += '<div class="exp-sharers"><span class="exp-label">부담자</span><div class="sharer-list" role="group" aria-label="' + no + '번 항목 부담자">' + sharerChecks(r) + '</div></div>';
+      html += '</div>';
+    }
+    if (!html) {
+      html = '<div class="exp-empty">지출 항목이 없습니다. <strong>+ 지출 항목 추가</strong>로 새 항목을 넣거나 <strong>예시 불러오기</strong>로 예시 3줄을 채워 보세요.</div>';
+    }
+    expenseList.innerHTML = html;
+    addRowBtn.disabled = state.expenses.length >= TC.MAX_ROWS;
+    rowLimitHint.textContent = state.expenses.length + ' / ' + TC.MAX_ROWS + '행' + (state.expenses.length >= TC.MAX_ROWS ? ' · 최대 행에 도달했습니다' : '');
+  }
+
+  function findExpense(id) {
+    for (var i = 0; i < state.expenses.length; i++) if (state.expenses[i].id === id) return state.expenses[i];
+    return null;
+  }
+
+  function addRow() {
+    if (state.expenses.length >= TC.MAX_ROWS) return;
+    state.expenses.push({ id: newId(), memo: '', currency: 'JPY', amount: '', payer: 0, sharers: allSharers(), billedKrw: '' });
+    renderRows();
+    recompute();
+    var rows = expenseList.querySelectorAll('.exp-row');
+    var last = rows[rows.length - 1];
+    if (last) {
+      var amt = last.querySelector('input[data-field="amount"]');
+      if (amt && amt.focus) amt.focus();
+      if (last.scrollIntoView) last.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  expenseList.addEventListener('input', function (e) {
+    var t = e.target;
+    var id = t.getAttribute('data-id');
+    var field = t.getAttribute('data-field');
+    if (!id || !field) return;
+    var row = findExpense(id);
+    if (!row) return;
+    if (field === 'memo') row.memo = t.value.slice(0, 60);
+    else if (field === 'amount') row.amount = t.value.slice(0, 18);
+    else if (field === 'billedKrw') row.billedKrw = t.value.slice(0, 18);
+    else return;
+    recompute();
+  });
+
+  expenseList.addEventListener('change', function (e) {
+    var t = e.target;
+    var id = t.getAttribute('data-id');
+    var field = t.getAttribute('data-field');
+    if (!id || !field) return;
+    var row = findExpense(id);
+    if (!row) return;
+    if (field === 'currency') row.currency = t.value;
+    else if (field === 'payer') row.payer = parseInt(t.value, 10) || 0;
+    else if (field === 'sharer') {
+      var p = parseInt(t.getAttribute('data-person'), 10);
+      var at = row.sharers.indexOf(p);
+      if (t.checked && at < 0) row.sharers.push(p);
+      if (!t.checked && at >= 0) row.sharers.splice(at, 1);
+      row.sharers.sort(function (a, b) { return a - b; });
+    } else return;
+    recompute();
+  });
+
+  expenseList.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act="del"]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var idx = -1;
+    for (var i = 0; i < state.expenses.length; i++) if (state.expenses[i].id === id) { idx = i; break; }
+    if (idx < 0) return;
+    state.expenses.splice(idx, 1);
+    renderRows();
+    recompute();
+  });
+
+  addRowBtn.addEventListener('click', addRow);
+
+  loadExampleBtn.addEventListener('click', function () {
+    state = freshDefaultState();
+    renderRates();
+    renderPeople();
+    renderRows();
+    recompute();
+  });
+
+  resetAllBtn.addEventListener('click', function () {
+    state.expenses = [];
+    renderRows();
+    recompute();
+  });
+
+  // ---------- 결과 ----------
+  function updateRowKrw(r) {
+    for (var i = 0; i < state.expenses.length; i++) {
+      var id = state.expenses[i].id;
+      var el = expenseList.querySelector('.exp-krw[data-krw="' + id + '"]');
+      if (!el) continue;
+      var info = r.rows[i];
+      if (!info || !info.valid) {
+        el.textContent = (info && info.reason === 'amount') ? '현지 금액을 입력하면 환산됩니다' : '계산에서 제외됨';
+        el.className = 'exp-krw exp-krw-idle';
+        continue;
+      }
+      var txt = (info.usedBilled ? '청구확정 ' : '→ ') + won(info.krw);
+      if (info.usedBilled) txt += ' (자동 환산 ' + won(info.computedKrw) + ' 대신)';
+      if (info.unassigned) txt += ' · 부담자 미선택 → 결제자 부담';
+      el.textContent = txt;
+      el.className = 'exp-krw ' + (info.unassigned ? 'exp-krw-warn' : 'exp-krw-ok');
+    }
+  }
+
+  function renderResult(r) {
+    if (r.isEmpty) {
+      resultEl.innerHTML = '<div class="result-empty">지출 항목에 <strong>현지 금액</strong>을 입력하면 <strong>통화별 소계</strong>와 <strong>참여자별 낸 돈·부담액·차액</strong>, <strong>최소 송금 안내</strong>를 바로 계산해 드립니다.<br><span class="result-empty-sub">항목을 지우거나 고쳐서 내 여행에 맞게 써 보세요. 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</span></div>';
+      return;
+    }
+
+    var html = '';
+    html += '<div class="result-summary">';
+    html += '<span class="result-chip">💰 총 지출</span>';
+    html += '<strong>' + won(r.totalKrw) + '</strong>';
+    html += '<span>지출 ' + r.count + '건 · 참여자 ' + r.people.length + '명</span>';
+    if (r.reconciled) html += '<span class="sum-badge sum-badge-ok">SUM(차액)=0 ✓ OK</span>';
+    else html += '<span class="sum-badge sum-badge-bad">SUM(차액)=' + TC.signedWon(r.diffSum) + ' ⚠ 확인 필요</span>';
+    html += '</div>';
+
+    if (r.ignoredCount > 0 || r.unassignedCount > 0 || r.droppedCount > 0) {
+      html += '<div class="result-warns">';
+      if (r.ignoredCount > 0) html += '<p class="result-warn">⚠️ 금액이 비었거나 0원인 항목 ' + r.ignoredCount + '건은 계산에서 제외했습니다.</p>';
+      if (r.unassignedCount > 0) html += '<p class="result-warn">⚠️ 부담자를 고르지 않은 항목 ' + r.unassignedCount + '건은 결제자 본인 부담으로 계산했습니다.</p>';
+      if (r.droppedCount > 0) html += '<p class="result-warn">⚠️ 최대 ' + TC.MAX_ROWS + '행까지만 계산되어 ' + r.droppedCount + '건은 제외했습니다.</p>';
+      html += '</div>';
+    }
+
+    // 통화별 소계 카드
+    html += '<div class="result-grid">';
+    html += '<article class="result-card">';
+    html += '<header><span class="result-tag">💱 통화별 소계</span><h2>총 지출 <span class="result-rate">' + won(r.totalKrw) + '</span></h2>';
+    html += '<p class="result-rate-detail">통화별 현지 금액 합계를 원화로 환산한 금액입니다. 청구확정(KRW)을 적은 항목은 그 금액으로 집계합니다.</p></header>';
+    html += '<dl class="result-rows">';
+    for (var i = 0; i < r.byCurrency.length; i++) {
+      var bc = r.byCurrency[i];
+      var rateLine = bc.code === 'KRW' ? '환산 없음' : TC.rateText(bc.code, bc.rate) + ' 기준';
+      html += '<div><dt><b>' + bc.code + '</b> ' + esc(bc.name) + ' · ' + TC.fmtLocal(bc.localAmount, bc.decimals) + esc(bc.localUnitName) + ' (' + bc.count + '건)<small>' + esc(rateLine) + '</small></dt><dd>' + won(bc.krw) + '</dd></div>';
+    }
+    html += '<div class="result-net"><dt>총 지출</dt><dd>' + won(r.totalKrw) + '</dd></div>';
+    html += '</dl></article>';
+
+    // 참여자별 정산 카드
+    html += '<article class="result-card result-card-people">';
+    html += '<header><span class="result-tag">👥 참여자별 정산</span><h2>낸 돈 − 부담액 = <span class="result-rate">차액</span></h2>';
+    html += '<p class="result-rate-detail">차액이 +면 돌려받을 돈, −면 보낼 돈입니다. 부담액은 부담자끼리 똑같이 나눈 금액입니다.</p></header>';
+    html += '<div class="people-result">';
+    for (var p = 0; p < r.people.length; p++) {
+      var pe = r.people[p];
+      var cls = pe.diff > 0 ? 'pr-plus' : (pe.diff < 0 ? 'pr-minus' : 'pr-zero');
+      var tag = pe.diff > 0 ? '받을' : (pe.diff < 0 ? '보낼' : '정산 완료');
+      html += '<div class="person-result ' + cls + '">';
+      html += '<div class="pr-head"><span class="pr-name">' + esc(pe.name) + '</span>';
+      html += '<span class="pr-diff"><small>차액</small> <b>' + TC.signedWon(pe.diff) + '</b> <em>' + tag + '</em></span></div>';
+      html += '<dl class="pr-rows"><div><dt>낸 돈</dt><dd>' + won(pe.paid) + '</dd></div><div><dt>부담액</dt><dd>' + won(pe.burden) + '</dd></div></dl>';
+      html += '</div>';
+    }
+    html += '</div></article>';
+    html += '</div>';
+
+    // 최소 송금 안내
+    html += '<div class="transfer-card">';
+    html += '<h3>💸 최소 송금 안내</h3>';
+    if (!r.transfers.length) {
+      html += '<p class="transfer-empty">정산할 송금이 없습니다. 모든 참여자의 차액이 0원으로 맞습니다.</p>';
+    } else {
+      html += '<ul class="transfer-list">';
+      for (var t = 0; t < r.transfers.length; t++) {
+        var tr = r.transfers[t];
+        html += '<li><span class="transfer-line"><b>' + esc(tr.fromName) + '</b>가 <b>' + esc(tr.toName) + '</b>에게 <strong>' + won(tr.amount) + '</strong> 송금</span></li>';
+      }
+      html += '</ul>';
+      html += '<p class="transfer-note">송금 ' + r.transfers.length + '건 · 합계 ' + won(r.transferTotal) + ' — 이대로만 주고받으면 정산이 끝납니다.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="result-actions">';
+    html += '<button type="button" class="btn btn-primary copy-btn" data-act="copy">📋 결과 요약 복사 (카톡 붙여넣기용)</button>';
+    html += '<span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>';
+    html += '</div>';
+    html += '<p class="result-footnote">※ 환율은 참고용 가정 예시입니다. 원화 환산은 원 단위 반올림이며, 나누어떨어지지 않는 1원 단위 단수는 부담자 순서대로 배분합니다(합계는 정확히 일치).</p>';
+
+    resultEl.innerHTML = html;
+  }
+
+  function recompute() {
+    var r = TC.calculate({ rates: state.rates, participants: state.participants, expenses: state.expenses });
+    lastResult = r;
+    updateRowKrw(r);
+    updateRateHints(r);
+    renderResult(r);
+    saveState();
+  }
+
+  // ---------- 요약 복사 ----------
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var success = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return success;
+    } catch (err) { return false; }
+  }
+
+  function copySummary() {
+    if (!lastResult || lastResult.isEmpty) return;
+    var text = TC.buildSummaryText(lastResult);
+    function ok() {
+      var fb = document.getElementById('copyFeedback');
+      if (fb) fb.textContent = '복사됨 ✓ 카톡에 붙여넣어 보세요';
+    }
+    function fail() {
+      var fb = document.getElementById('copyFeedback');
+      if (fb) fb.textContent = '복사가 막혀 있어요 — 결과를 길게 눌러 직접 복사해 주세요';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { if (legacyCopy(text)) ok(); else fail(); });
+    } else if (legacyCopy(text)) {
+      ok();
+    } else {
+      fail();
+    }
+  }
+
+  resultEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act="copy"]') : null;
+    if (!btn) return;
+    copySummary();
+  });
+
+  // ---------- 시작 ----------
+  renderRates();
+  renderPeople();
+  renderRows();
+  recompute();
+})();
+</script>
+</body>
+</html>
