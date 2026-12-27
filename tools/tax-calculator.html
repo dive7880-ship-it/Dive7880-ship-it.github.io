@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부업 3.3% vs 8.8% 실수령·신고 계산기 | 엑셀자동화창안</title>
+<meta name="description" content="부업 지급액을 입력하면 인적용역 사업소득 3.3%(2027년 지급분 2.2% 참고)와 기타소득 8.8%의 원천징수액·실수령액을 비교하고, 기타소득금액 300만 원 분리과세 선택 가능 여부와 건별 5만 원 과세최저한 해당 여부를 바로 계산합니다. 무료·서버 없이 브라우저에서만 계산합니다.">
+<meta name="keywords" content="부업 세금 계산기, 3.3% 실수령 계산기, 기타소득 8.8% 계산기, 기타소득 300만 원 분리과세, 과세최저한 5만 원, 사업소득 원천징수 계산, 2027년 2.2%">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="엑셀자동화창안">
+<link rel="canonical" href="https://dive7880-ship-it.github.io/tools/tax-calculator.html">
+<meta property="og:site_name" content="엑셀자동화창안 × 정하나 AI 룩북">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dive7880-ship-it.github.io/tools/tax-calculator.html">
+<meta property="og:title" content="부업 3.3% vs 8.8% 실수령·신고 계산기">
+<meta property="og:description" content="지급액을 입력하면 3.3% 사업소득과 8.8% 기타소득의 원천징수·실수령액, 300만 원 분리과세 해당 여부를 바로 계산합니다.">
+<meta property="og:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부업 3.3% vs 8.8% 실수령·신고 계산기">
+<meta name="twitter:description" content="지급액을 입력하면 3.3% 사업소득과 8.8% 기타소득의 원천징수·실수령액, 300만 원 분리과세 해당 여부를 바로 계산합니다.">
+<meta name="twitter:image" content="https://dive7880-ship-it.github.io/assets/og-cover.png">
+<meta name="theme-color" content="#0e7a5f">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부업 3.3% vs 8.8% 실수령·신고 계산기",
+  "url": "https://dive7880-ship-it.github.io/tools/tax-calculator.html",
+  "description": "부업 지급액을 입력해 인적용역 사업소득 3.3%(2027년 지급분 2.2% 참고)와 기타소득 8.8%의 원천징수액·실수령액, 기타소득금액 300만 원 분리과세 선택 가능 여부와 과세최저한 해당 여부를 계산하는 무료 웹 도구.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "웹 브라우저",
+  "browserRequirements": "JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": { "@type": "Organization", "name": "엑셀자동화창안", "url": "https://dive7880-ship-it.github.io/" },
+  "publisher": { "@type": "Organization", "name": "엑셀자동화창안", "url": "https://dive7880-ship-it.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 보기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="창안 × 하나 무인 허브 홈">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <span class="brand-text">
+        <span class="brand-name">창안 × 하나</span>
+        <span class="brand-sub">2-TRACK 무인 허브 샵</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../#excel">📊 엑셀 템플릿</a>
+      <a href="../#lookbook">✨ AI 룩북 샵</a>
+      <a href="../blog/">📝 블로그</a>
+      <a href="./" aria-current="page">🧮 무료 계산기</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 구매</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <nav class="crumbs" aria-label="현재 위치">
+      <a href="../">홈</a><span aria-hidden="true">›</span><a href="./">무료 계산기</a><span aria-hidden="true">›</span><span>부업 세금 계산기</span>
+    </nav>
+    <span class="post-cat post-cat-biz">🧮 무료 계산기</span>
+    <h1>부업 3.3% vs 8.8% 실수령·신고 계산기</h1>
+    <p class="lead">지급액을 입력하면 <strong>인적용역 사업소득(3.3%)</strong>과 <strong>기타소득(8.8%)</strong>의 원천징수액·실수령액을 나란히 비교하고, 기타소득 <strong>300만 원 분리과세</strong>·<strong>5만 원 과세최저한</strong> 해당 여부를 바로 보여 줍니다. 입력한 금액은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</p>
+  </div>
+</section>
+
+<section class="tool-section">
+  <div class="wrap tool-wrap">
+
+    <div class="calc-card">
+      <div class="calc-controls">
+        <fieldset class="calc-field">
+          <legend><span class="calc-step">1</span>지급 연도</legend>
+          <div class="seg-group seg-group-2">
+            <label class="seg-option">
+              <input type="radio" name="year" value="2026" checked>
+              <span><strong>2026년 지급 (3.3%)</strong><small>사업소득 원천징수 3.3% · 기타소득 8.8%</small></span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="year" value="2027">
+              <span><strong>2027년 이후 지급 예정 (2.2% 참고)</strong><small>일부 용역 3.3% 유지 · 기타소득 8.8% 그대로</small></span>
+            </label>
+          </div>
+          <p class="calc-hint" id="yearHint">2026년 지급분은 2027년 5월 종합소득세 신고에서 정산합니다.</p>
+        </fieldset>
+
+        <div class="calc-row">
+          <fieldset class="calc-field">
+            <legend><span class="calc-step">2</span>금액 입력 구분</legend>
+            <div class="seg-group seg-group-2">
+              <label class="seg-option">
+                <input type="radio" name="mode" value="annual" checked>
+                <span><strong>연간 합계</strong><small>1년 동안 받은 금액 합계</small></span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="mode" value="single">
+                <span><strong>1회 지급액</strong><small>한 번 받은 금액</small></span>
+              </label>
+            </div>
+            <p class="calc-hint" id="modeHint">300만 원 분리과세는 연간 합계 기준, 5만 원 과세최저한은 건별(1회) 기준입니다.</p>
+          </fieldset>
+
+          <div class="calc-field">
+            <label class="calc-label" for="amount"><span class="calc-step">3</span>지급액</label>
+            <div class="amount-wrap">
+              <input id="amount" type="text" inputmode="numeric" autocomplete="off" value="8,000,000" aria-describedby="amountHint">
+              <span class="unit">원</span>
+            </div>
+            <div class="quick-btns" role="group" aria-label="금액 빠른 선택">
+              <button type="button" class="quick-btn" data-amount="1000000" aria-pressed="false">100만 원</button>
+              <button type="button" class="quick-btn" data-amount="5000000" aria-pressed="false">500만 원</button>
+              <button type="button" class="quick-btn" data-amount="7500000" aria-pressed="false">750만 원<small>경계</small></button>
+              <button type="button" class="quick-btn" data-amount="8000000" aria-pressed="true">800만 원</button>
+              <button type="button" class="quick-btn" data-amount="10000000" aria-pressed="false">1,000만 원</button>
+            </div>
+            <p class="calc-hint" id="amountHint">최대 10억 원까지 입력할 수 있습니다. 750만 원 = 기타소득금액 300만 원 경계선.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="result" class="calc-result" aria-live="polite"></div>
+    </div>
+
+    <p class="disclaimer-box"><strong>면책 고지</strong> · 이 계산기는 2026-12-27 확인 기준 일반 안내용 참고 도구이며, 실제 세액·신고 여부는 다른 소득·공제·예외 규정에 따라 달라집니다. 최종 확인은 국세청(홈택스) 또는 세무사와 상담하세요.</p>
+
+    <section class="calc-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">계산 기준과 가정</h2>
+      <ul>
+        <li><strong>2026년 지급분 기본:</strong> 인적용역 사업소득 원천징수 3.3%(소득세 3% + 지방소득세 0.3%), 기타소득 8.8%(필요경비 60%를 뺀 기타소득금액 × 20% + 지방소득세 10%). 확인일 2026-12-27.</li>
+        <li><strong>2027년 지급분 각주:</strong> 2026년 12월 22일 일부개정 소득세법(법률 제22151호, 2027.1.1. 시행)에 따라 2027년 1월 1일 이후 지급되는 일반 원천징수 대상 사업소득의 소득세율이 3%에서 2%로 낮아집니다(지방소득세 포함 2.2%). 의료보건 용역, 보험모집인, 방문판매원·후원방문판매원, 음료품 계약배달 판매원 등은 3%가 그대로 유지됩니다. 기타소득 원천징수(8.8%)는 이번 개정 대상이 아니며, 2027년 지급분은 2028년 5월 종합소득세 신고에서 정산합니다.</li>
+        <li><strong>300만 원 기준은 지급액이 아니라 소득금액:</strong> 연간 기타소득금액 합계(지급액 − 필요경비)가 300만 원 이하이면 분리과세와 종합과세 중 유리한 쪽을 고를 수 있고, 300만 원을 넘으면 종합과세 대상입니다. 강연료·원고료(필요경비 60%) 기준으로 지급액 750만 원일 때 소득금액이 300만 원입니다.</li>
+        <li><strong>과세최저한:</strong> 건별 기타소득금액이 5만 원 이하(필요경비 60% 기준 지급액 125,000원 이하)이면 원천징수하지 않습니다. 연간 합계로 입력했다면 실제 건별 지급액으로 다시 확인하세요.</li>
+        <li><strong>기타소득 유형 가정:</strong> 기타소득은 유형마다 필요경비율(60%, 80% 등)과 원천징수세율이 다릅니다. 이 계산기는 강연료·원고료처럼 필요경비 60%, 원천징수세율 20%가 적용되는 유형을 가정합니다.</li>
+        <li><strong>간이 예상 정산은 참고용 가정 예시:</strong> 다른 소득·소득공제·세액공제가 없고, 사업소득은 필요경비 증빙이 없는 것(0원)으로 가정했습니다. 기본세율(과세표준 1,400만 원 이하 6%를 포함한 누진세율)과 지방소득세 10%를 적용했습니다. 실제 세액과 다를 수 있으며 절세·환급을 보장하지 않습니다.</li>
+        <li><strong>반올림:</strong> 세액과 소득금액은 원 단위로 반올림했습니다. 실제 원천징수액은 지급처·지급 시점·건별 금액에 따라 달라질 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <aside class="calc-sources">
+      <strong>확인한 자료와 출처</strong>
+      국세청 종합소득세 신고·납부 안내(<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7664&amp;mi=2304" target="_blank" rel="noopener nofollow">nts.go.kr</a>) ·
+      국세청 세율·기타소득 원천징수·필요경비(<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7893&amp;mi=2227" target="_blank" rel="noopener nofollow">nts.go.kr</a>) ·
+      국세청 종합과세와 분리과세(<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7896" target="_blank" rel="noopener nofollow">nts.go.kr</a>) ·
+      소득세법 제129조·제55조(<a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener nofollow">law.go.kr</a>) ·
+      국세청 홈택스(<a href="https://www.hometax.go.kr/" target="_blank" rel="noopener nofollow">hometax.go.kr</a>) · 국세청 상담 126. 확인일 2026-12-27.
+    </aside>
+
+    <div class="tool-cta">
+      <h2>부업 순이익·세무 점검까지 한 파일로 정리하는 엑셀 시트</h2>
+      <p>매출·수수료·순이익과 세무 점검 항목을 한 파일에 담은 자체 제작 템플릿입니다. <strong>엑셀자동화창안</strong> 리틀리 스토어에서 무료 라이트판으로 먼저 써 보고, 부업 정산 시트 단품 4,900원 / 3종 묶음 11,900원으로 받을 수 있습니다.</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 스토어 보기 · 무료 라이트판 / 부업 정산 시트 4,900원 / 3종 묶음 11,900원</a>
+      </div>
+      <p class="cta-fine">결제는 리틀리 스토어에서 진행되며, 이 계산기 이용에는 비용이 들지 않습니다.</p>
+    </div>
+
+    <nav class="tool-related" aria-label="관련 글과 도구">
+      <h2>계산 결과를 더 살펴보세요</h2>
+      <div class="tool-related-list">
+        <a href="../blog/side-hustle-income-tax-3-3-vs-8-8-2026.html">부업 소득 3.3% vs 기타소득 8.8%, 종합소득세 신고 대상 판별법 <span>블로그 6편 읽기 →</span></a>
+        <a href="../blog/excel-side-hustle-ledger-guide.html">1인 부업러·프리랜서를 위한 엑셀 순이익 정산표 설계법 <span>읽기 →</span></a>
+        <a href="../blog/excel-side-hustle-start-guide.html">엑셀·부업 시작 가이드 — 매출·수수료·세금·템플릿 순서 <span>허브 보기 →</span></a>
+        <a href="./">무료 계산기 도구 모음 <span>도구 목록 →</span></a>
+      </div>
+    </nav>
+
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-hub" aria-hidden="true">창</span>
+      <div>
+        <p class="footer-name">엑셀자동화창안 × 정하나 AI 룩북</p>
+        <p class="footer-desc">여행·부업 엑셀 자동화 템플릿 &amp; AI 가상 모델 룩북·쇼핑 큐레이션</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="./">무료 계산기</a>
+      <a href="../blog/">블로그 홈</a>
+      <a href="../">허브 샵 홈</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+      <a href="https://litt.ly/cigu" target="_blank" rel="noopener">리틀리 스토어</a>
+      <a href="https://kmong.com/@엑셀자동화창안" target="_blank" rel="noopener">크몽 프로필</a>
+      <a href="https://github.com/dive7880-ship-it" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap footer-note">
+    <p><strong>안내</strong> · 이 계산기는 2026-12-27 확인 기준 일반 안내용 참고 도구이며, 실제 세액·신고 여부는 다른 소득·공제·예외 규정에 따라 달라집니다. 최종 확인은 국세청(홈택스) 또는 세무사와 상담하세요.</p>
+    <p>본문 하단의 상품 링크는 운영 중인 리틀리 스토어로 연결됩니다. 현재 광고·제휴 수수료는 없습니다.</p>
+    <p class="copyright">© 2026 엑셀자동화창안 · 정하나</p>
+  </div>
+</footer>
+
+<script src="tax-calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TC = window.TaxCalc;
+  var amountInput = document.getElementById('amount');
+  var resultEl = document.getElementById('result');
+  var yearHint = document.getElementById('yearHint');
+  var modeHint = document.getElementById('modeHint');
+  var quickBtns = Array.prototype.slice.call(document.querySelectorAll('.quick-btn'));
+  var state = { year: 2026, mode: 'annual', amount: 8000000, clamped: false };
+
+  function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+  function checkedRadio(name) { return document.querySelector('input[name="' + name + '"]:checked'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function readUrl() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var y = Number(q.get('year'));
+      if (y === 2026 || y === 2027) state.year = y;
+      var m = q.get('mode');
+      if (m === 'annual' || m === 'single') state.mode = m;
+      var a = q.get('amount');
+      if (a !== null && a !== '' && isFinite(Number(a))) {
+        state.clamped = Number(a) > TC.MAX_AMOUNT;
+        state.amount = TC.normalizeAmount(a);
+      }
+    } catch (e) { /* URLSearchParams 미지원 환경은 기본값 사용 */ }
+  }
+
+  function syncUrl() {
+    try {
+      var q = new URLSearchParams();
+      q.set('amount', String(state.amount));
+      q.set('year', String(state.year));
+      q.set('mode', state.mode);
+      window.history.replaceState(null, '', window.location.pathname + '?' + q.toString());
+    } catch (e) { /* 주소 표시줄 갱신 실패는 무시 */ }
+  }
+
+  function syncControls() {
+    var yr = document.querySelector('input[name="year"][value="' + state.year + '"]');
+    if (yr) yr.checked = true;
+    var md = document.querySelector('input[name="mode"][value="' + state.mode + '"]');
+    if (md) md.checked = true;
+    amountInput.value = state.amount ? state.amount.toLocaleString('ko-KR') : '';
+  }
+
+  function diffLine(est) {
+    if (est.status === 'additional') {
+      return '<li class="est-diff est-add"><span>추가 납부 예상</span><span>' + won(est.diff) + '</span></li>';
+    }
+    if (est.status === 'refund') {
+      return '<li class="est-diff est-refund"><span>환급 예상 (참고)</span><span>' + won(Math.abs(est.diff)) + '</span></li>';
+    }
+    return '<li class="est-diff"><span>추가 납부·환급 차액</span><span>0원</span></li>';
+  }
+
+  function estimateRows(est) {
+    return '<ul>'
+      + '<li><span>결정세액 추정 (기본세율 ' + est.marginalRateLabel + ' 구간 + 지방세 10%)</span><span>' + won(est.totalTax) + '</span></li>'
+      + '<li><span>이미 낸 원천징수</span><span>' + won(est.alreadyPaid) + '</span></li>'
+      + diffLine(est)
+      + '</ul>';
+  }
+
+  function buildBusinessCard(r) {
+    var b = r.business;
+    var html = '';
+    html += '<article class="result-card result-card-biz">';
+    html += '<header>';
+    html += '<span class="result-tag">인적용역 사업소득</span>';
+    html += '<h2>원천징수 <span class="result-rate">' + esc(b.rateLabel) + '</span></h2>';
+    html += '<p class="result-rate-detail">' + esc(b.incomeLabel) + ' + ' + esc(b.localLabel) + (r.year === 2027 ? ' · 2027년 지급분 일반 용역' : ' · 2026년 지급분') + '</p>';
+    html += '</header>';
+    html += '<dl class="result-rows">';
+    html += '<div><dt>지급액</dt><dd>' + won(b.gross) + '</dd></div>';
+    html += '<div><dt>원천징수 (' + esc(b.incomeLabel) + ' ' + won(b.incomeTax) + ' + ' + esc(b.localLabel) + ' ' + won(b.localTax) + ')</dt><dd>' + won(b.withholding) + '</dd></div>';
+    html += '<div class="result-net"><dt>실수령액</dt><dd>' + won(b.net) + '</dd></div>';
+    html += '</dl>';
+    html += '<div class="verdict verdict-warn"><strong>종합소득세 신고 의무</strong><b>금액과 무관하게</b> ' + b.filingYear + '년 5월 종합소득세 신고 대상입니다. ' + esc(b.rateLabel) + '는 최종 세금이 아니라 미리 낸 세금이므로, 필요경비·소득공제에 따라 돌려받을 수도 있습니다.</div>';
+    html += '<div class="estimate"><h3>간이 예상 정산 <span>참고용 가정 예시</span></h3>';
+    html += '<ul>';
+    html += '<li><span>과세표준 (필요경비 증빙 없음 가정)</span><span>' + won(b.estimate.taxableBase) + '</span></li>';
+    html += '<li><span>결정세액 추정 (기본세율 ' + b.estimate.marginalRateLabel + ' 구간 + 지방세 10%)</span><span>' + won(b.estimate.totalTax) + '</span></li>';
+    html += '<li><span>이미 낸 원천징수</span><span>' + won(b.estimate.alreadyPaid) + '</span></li>';
+    html += diffLine(b.estimate);
+    html += '</ul>';
+    html += '<p class="est-note">다른 소득·공제가 없고 필요경비 증빙이 없는 경우를 가정한 참고용 예시입니다. 실제 세액은 다를 수 있습니다.</p>';
+    html += '</div>';
+    if (b.alternative33) {
+      html += '<p class="result-alt"><strong>일부 용역은 3.3% 유지</strong> · 의료보건 용역, 보험모집인, 방문판매원·후원방문판매원, 음료품 계약배달 판매원 등은 소득세 3%가 그대로 유지되어 원천징수 ' + esc(b.alternative33.rateLabel) + ' = ' + won(b.alternative33.withholding) + '(실수령 ' + won(b.alternative33.net) + ')이 됩니다.</p>';
+    }
+    html += '</article>';
+    return html;
+  }
+
+  function buildOtherCard(r) {
+    var o = r.other;
+    var isSingle = r.mode === 'single';
+    var html = '';
+    html += '<article class="result-card result-card-other">';
+    html += '<header>';
+    html += '<span class="result-tag">기타소득 (강연료·원고료 등)</span>';
+    html += '<h2>원천징수 <span class="result-rate">8.8%</span></h2>';
+    html += '<p class="result-rate-detail">필요경비 60% 차감 → 기타소득금액 × 20% + 지방소득세 10%</p>';
+    html += '</header>';
+    html += '<dl class="result-rows">';
+    html += '<div><dt>지급액</dt><dd>' + won(o.gross) + '</dd></div>';
+    html += '<div><dt>필요경비 (60%)</dt><dd>' + won(o.expense) + '</dd></div>';
+    html += '<div class="result-highlight"><dt>기타소득금액 (지급액 × 40%)</dt><dd>' + won(o.income) + '</dd></div>';
+    if (o.belowThreshold) {
+      html += '<div><dt>원천징수 (과세최저한 적용)</dt><dd>0원</dd></div>';
+    } else {
+      html += '<div><dt>원천징수 (소득세 ' + won(o.incomeTax) + ' + 지방소득세 ' + won(o.localTax) + ')</dt><dd>' + won(o.withholding) + '</dd></div>';
+    }
+    html += '<div class="result-net"><dt>실수령액</dt><dd>' + won(o.net) + '</dd></div>';
+    html += '</dl>';
+
+    // 300만 원 분리과세 판별
+    var splitPrefix = isSingle ? '1회만 받는다면: ' : '';
+    var splitTail = isSingle ? ' 300만 원 기준은 <b>연간 합계</b> 기준이므로, 1년에 여러 번 받았다면 연 합계로 다시 계산하세요.' : '';
+    if (o.splitEligible) {
+      html += '<div class="verdict"><strong>' + splitPrefix + '300만 원 이하 → 분리과세 선택 가능</strong>'
+        + (isSingle ? '이 금액을 1년에 한 번만 받는다면 ' : '') + '연 기타소득금액 <b>' + won(o.income) + ' ≤ 300만 원</b>이라 원천징수(8.8%)로 납세를 끝내는 <b>분리과세</b>를 선택할 수 있습니다. 다른 소득과 합산한 세율이 20%보다 낮다면 종합과세로 신고해 돌려받는 편이 유리합니다.' + splitTail + '</div>';
+    } else {
+      html += '<div class="verdict verdict-bad"><strong>' + splitPrefix + '300만 원 초과 → 종합과세 대상</strong>'
+        + (isSingle ? '이 금액을 1년에 한 번만 받는다면 ' : '') + '연 기타소득금액 <b>' + won(o.income) + ' &gt; 300만 원</b>이라 분리과세를 선택할 수 없고, 다른 소득과 합산해 <b>5월 종합소득세 신고</b>를 해야 합니다.' + splitTail + '</div>';
+    }
+
+    // 5만 원 과세최저한 판별
+    if (o.belowThreshold) {
+      html += '<div class="verdict"><strong>과세최저한 해당 → 원천징수 0원</strong>'
+        + (isSingle
+          ? '건별 기타소득금액 <b>' + won(o.income) + ' ≤ 5만 원</b>이라 과세최저한으로 원천징수하지 않습니다(필요경비 60% 기준 지급액 125,000원 이하).'
+          : '연간 합계가 125,000원 이하라 어떻게 나눠 받아도 건별 기타소득금액이 <b>5만 원 이하</b>이므로 과세최저한으로 원천징수하지 않습니다.')
+        + '</div>';
+    } else if (isSingle) {
+      html += '<div class="verdict verdict-muted"><strong>과세최저한 미해당 → 원천징수 대상</strong>건별 기타소득금액 <b>' + won(o.income) + ' &gt; 5만 원</b>이라 원천징수(8.8%) 대상입니다. 125,000원 이하로 나뉘어 지급되면 그 건은 원천징수되지 않을 수 있습니다.</div>';
+    } else {
+      html += '<div class="verdict verdict-muted"><strong>5만 원 과세최저한은 건별 기준</strong>연간 합계로 계산했습니다. 한 번에 받는 금액이 125,000원 이하(건별 기타소득금액 5만 원 이하)이면 그 건은 원천징수되지 않을 수 있으니 <b>1회 지급액</b>으로 다시 확인해 보세요.</div>';
+    }
+
+    // 간이 예상 정산
+    html += '<div class="estimate"><h3>간이 예상 정산 <span>참고용 가정 예시</span></h3>';
+    if (o.belowThreshold) {
+      html += '<p>과세최저한으로 원천징수가 0원이라, 이 건만으로는 정산할 미리 낸 세금이 없습니다.</p>';
+    } else if (o.splitEligible) {
+      html += '<p class="est-choice"><b>분리과세</b>를 선택하면 원천징수 ' + won(o.withholding) + '원으로 납세가 종결되고 추가 신고가 없습니다. <b>종합과세</b>를 선택하면 아래 가정처럼 정산됩니다.</p>';
+      html += estimateRows(o.estimate);
+    } else {
+      html += '<p class="est-choice"><b>종합과세</b> 대상입니다. 아래는 다른 소득·공제가 없다고 가정한 정산 예시입니다.</p>';
+      html += estimateRows(o.estimate);
+    }
+    html += '<p class="est-note">다른 소득·공제가 없다고 가정한 참고용 예시이며, 실제 세액·환급액을 보장하지 않습니다.</p>';
+    html += '</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function render() {
+    var r = TC.calculate({ amount: state.amount, year: state.year, mode: state.mode });
+
+    quickBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', Number(btn.getAttribute('data-amount')) === state.amount ? 'true' : 'false');
+    });
+
+    yearHint.textContent = r.year === 2026
+      ? '2026년 지급분은 2027년 5월 종합소득세 신고에서 정산합니다.'
+      : '2027년 지급분은 2028년 5월 종합소득세 신고에서 정산합니다. 일반 용역은 소득세 2% + 지방소득세 0.2% = 2.2%가 적용됩니다.';
+    modeHint.textContent = r.mode === 'annual'
+      ? '연간 합계 기준: 300만 원 분리과세 판별이 정확합니다. 5만 원 과세최저한은 건별 기준이에요.'
+      : '1회 지급액 기준: 건별 5만 원 과세최저한 판별이 정확합니다. 300만 원 기준은 연간 합계로 판단하세요.';
+
+    if (r.isZero) {
+      resultEl.innerHTML = '<div class="result-empty">지급액을 입력하면 <strong>3.3% 사업소득</strong>과 <strong>8.8% 기타소득</strong>의 원천징수·실수령액, 300만 원 분리과세 해당 여부를 바로 계산해 드립니다.</div>';
+      syncUrl();
+      return;
+    }
+
+    var html = '';
+    html += '<div class="result-summary">';
+    html += r.year === 2026
+      ? '<span class="result-chip">2026년 지급 기준</span>'
+      : '<span class="result-chip result-chip-warn">2027년 이후 지급 예정 기준 · 2.2% 참고</span>';
+    html += '<strong>지급액 ' + won(r.amount) + '</strong>';
+    html += '<span>' + (r.mode === 'annual' ? '연간 합계 기준' : '1회 지급액 기준') + '</span>';
+    if (r.clamped || state.clamped) html += '<span class="result-chip result-chip-warn">최대 10억 원으로 맞췄어요</span>';
+    html += '</div>';
+
+    html += '<div class="result-boundary">⚠️ <b>300만 원 기준은 지급액이 아니라 &lsquo;기타소득금액&rsquo;(지급액 − 필요경비 60%)입니다.</b> 지급액 750만 원 = 기타소득금액 300만 원이 경계선이며, 이 금액까지가 분리과세를 선택할 수 있는 마지막 구간입니다.'
+      + (r.other.isSplitBoundary ? ' <b>지금 입력한 750만 원이 바로 그 경계선입니다.</b>' : '')
+      + '</div>';
+
+    html += '<div class="result-grid">' + buildBusinessCard(r) + buildOtherCard(r) + '</div>';
+
+    html += '<p class="result-footnote">※ 간이 예상 정산은 다른 소득·공제가 없다고 가정한 참고용 예시로, 실제 세액·환급액을 보장하지 않습니다. 기본세율은 과세표준 1,400만 원 이하 6%를 포함한 누진세율, 지방소득세는 소득세의 10%로 계산했고, 사업소득은 필요경비 증빙 0원 가정입니다.</p>';
+
+    resultEl.innerHTML = html;
+    syncUrl();
+  }
+
+  function handleAmountInput() {
+    var raw = amountInput.value.replace(/[^0-9]/g, '');
+    var num = raw ? parseInt(raw, 10) : 0;
+    if (!isFinite(num)) num = 0;
+    if (num > TC.MAX_AMOUNT) { num = TC.MAX_AMOUNT; state.clamped = true; } else { state.clamped = false; }
+    state.amount = num;
+    var formatted = num ? num.toLocaleString('ko-KR') : '';
+    if (amountInput.value !== formatted) amountInput.value = formatted;
+    render();
+  }
+
+  amountInput.addEventListener('input', handleAmountInput);
+
+  amountInput.addEventListener('focus', function () {
+    if (state.amount === 0) amountInput.value = '';
+  });
+
+  amountInput.addEventListener('blur', function () {
+    if (state.amount === 0) amountInput.value = '';
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="year"]'), function (el) {
+    el.addEventListener('change', function () {
+      if (el.checked) { state.year = Number(el.value) === 2027 ? 2027 : 2026; render(); }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (el) {
+    el.addEventListener('change', function () {
+      if (el.checked) { state.mode = el.value === 'single' ? 'single' : 'annual'; render(); }
+    });
+  });
+
+  quickBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.amount = Number(btn.getAttribute('data-amount'));
+      state.clamped = false;
+      amountInput.value = state.amount.toLocaleString('ko-KR');
+      render();
+    });
+  });
+
+  readUrl();
+  syncControls();
+  render();
+})();
+</script>
+</body>
+</html>
