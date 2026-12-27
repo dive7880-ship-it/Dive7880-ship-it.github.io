@@ -3,7 +3,7 @@
 **창안 × 하나 — 2트랙 무인 허브 샵** (엑셀자동화창안 × 정하나 AI 룩북) — GitHub Pages로 서비스되는 정적 사이트입니다.
 
 - 라이브 주소: https://dive7880-ship-it.github.io/
-- 트랙 1 (엑셀 자동화 템플릿): 리틀리 https://litt.ly/cigu · 크몽 https://kmong.com/@엑셀자동화창안 · 유튜브 'J nai' https://www.youtube.com/@정창안-d9q
+- 트랙 1 (엑셀 자동화 템플릿): 리틀리 https://litt.ly/cigu · 크몽 https://kmong.com/@엑셀자동화창안 · 유튜브 '엑셀자동화창안' https://www.youtube.com/@excelauto_changan
 - 트랙 2 (정하나 AI 룩북): 틱톡 https://www.tiktok.com/@hana.dailyfit_ · 유튜브 쇼츠 https://www.youtube.com/@hanadailyfit
 
 ## 구성
