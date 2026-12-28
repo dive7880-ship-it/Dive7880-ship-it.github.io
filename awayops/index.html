@@ -68,6 +68,8 @@ button,input{font-family:inherit}
 .btn-link{background:none; border:none; color:var(--teal); padding:6px 3px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
 .btn-link:hover{color:#0a5f67}
 .btn-disabled{background:#E9EEF3; color:#5D7085; border:1px dashed #A6B8CA; cursor:not-allowed; font-size:16px; padding:15px 28px; white-space:normal; text-align:center}
+.btn-buy{background:#1BA6B2; color:#fff; box-shadow:0 8px 22px rgba(27,166,178,.28); font-size:16px; padding:15px 28px; white-space:normal; text-align:center}
+.btn-buy:hover{background:#22b6c3}
 .hero-facts{list-style:none; display:flex; flex-wrap:wrap; gap:8px 20px; margin:22px 0 0; padding:0; font-size:13.5px; color:#BFD4E6}
 .hero-facts li{display:flex; align-items:center; gap:7px}
 .hero-facts li::before{content:"✓"; color:#69D3C4; font-weight:800}
@@ -280,7 +282,7 @@ button,input{font-family:inherit}
   .res-item{flex-direction:column; gap:7px}
   .save-note{margin-left:0; flex-basis:100%}
   .subhead{flex-direction:column; gap:4px}
-  .btn-disabled{width:100%}
+  .btn-disabled,.btn-buy{width:100%}
   .hc-big{font-size:48px}
 }
 @media (max-width:420px){
@@ -473,11 +475,11 @@ button,input{font-family:inherit}
             <li><strong>Single-user licence</strong> — reuse it for every rotation</li>
           </ul>
           <div class="cta-row">
-            <button type="button" class="btn btn-disabled" id="gumroadBtn" aria-disabled="true" title="Checkout is not open yet">
+            <a class="btn btn-buy" id="gumroadBtn" href="https://awayops.gumroad.com/l/awayops-vault" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Coming Soon on Gumroad
-            </button>
-            <span class="cta-note">Checkout isn't open yet — no payment is taken on this page. This button will link to our Gumroad store at launch.</span>
+              Buy on Gumroad — $39
+            </a>
+            <span class="cta-note">One-time payment · instant download · secure checkout on Gumroad (opens in a new tab).</span>
           </div>
         </div>
         <figure class="vault-cover">
@@ -587,7 +589,7 @@ button,input{font-family:inherit}
         </details>
         <details>
           <summary>What files do I get for $39?</summary>
-          <p>When checkout opens on Gumroad: <strong>AwayOps_Vault_v1.xlsx</strong> (5-tab Excel workbook), <strong>AwayOps_SMS_2FA_and_Away_Playbook.pdf</strong> (8 pages) and <strong>README_START_HERE.txt</strong> (a 15-minute setup guide). One-time payment, instant download.</p>
+          <p>You get: <strong>AwayOps_Vault_v1.xlsx</strong> (5-tab Excel workbook), <strong>AwayOps_SMS_2FA_and_Away_Playbook.pdf</strong> (8 pages) and <strong>README_START_HERE.txt</strong> (a 15-minute setup guide). One-time payment, instant download — delivered through Gumroad.</p>
         </details>
         <details>
           <summary>Which spreadsheet apps does the workbook support?</summary>
@@ -603,7 +605,7 @@ button,input{font-family:inherit}
         </details>
         <details>
           <summary>When can I buy it — and what about refunds?</summary>
-          <p>Checkout is coming soon on Gumroad; the button in the Vault section will become the live store link. The draft refund policy is a 14-day refund if the files are faulty or won't open and we can't fix that with you. Detailed terms will be shown at checkout.</p>
+          <p>Checkout is live on Gumroad — the button in the Vault section opens our Gumroad store in a new tab. The refund policy is a 14-day refund if the files are faulty or won't open and we can't fix that with you, or if you bought the wrong product by mistake. Detailed terms are shown at checkout.</p>
         </details>
       </div>
     </div>
@@ -641,8 +643,8 @@ button,input{font-family:inherit}
       "@type": "Offer",
       "price": "39.00",
       "priceCurrency": "USD",
-      "availability": "https://schema.org/PreOrder",
-      "url": "https://dive7880-ship-it.github.io/awayops/#vault"
+      "availability": "https://schema.org/InStock",
+      "url": "https://awayops.gumroad.com/l/awayops-vault"
     }
   },
   {
