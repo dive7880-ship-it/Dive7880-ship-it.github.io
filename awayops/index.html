@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AwayOps — Cert Expiry Checker, 183-Day Away-Days Counter &amp; Away-From-Home Ops Vault ($39)</title>
+<meta name="description" content="Free hitch cert-expiry checker and 183-day away-days counter for seafarers, FIFO and rotation workers — plus the Away-From-Home Ops Vault ($39): a 5-tab Excel workbook and 8-page 2FA &amp; departure playbook.">
+<link rel="canonical" href="https://dive7880-ship-it.github.io/awayops/">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AwayOps">
+<meta property="og:title" content="AwayOps — Cert Expiry Checker, 183-Day Counter &amp; Away-From-Home Ops Vault">
+<meta property="og:description" content="Free tools that show whether a certificate expires mid-hitch and how many days you've spent away — plus a $39 spreadsheet + field guide for people who work away from home.">
+<meta property="og:url" content="https://dive7880-ship-it.github.io/awayops/">
+<meta property="og:image" content="https://dive7880-ship-it.github.io/awayops/assets/preview-dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Cpath d='M14 40c6-6 12-6 18 0s12 6 18 0' fill='none' stroke='%232FB7C2' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 12l5 12-5 4-5-4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B2545; --navy-2:#12335B; --teal:#0E7C86; --teal-bright:#149AA5; --teal-soft:#E7F4F5;
+  --bg:#F4F7FA; --card:#FFFFFF; --ink:#16283B; --muted:#536A80; --line:#D7E2EC;
+  --amber:#8F5600; --amber-bg:#FFF4D6; --amber-line:#EBCF8A;
+  --red:#A3241B; --red-bg:#FCE5E2; --red-line:#EFC1BB;
+  --green:#156B3B; --green-bg:#E0F3E7; --green-line:#B5DFC5;
+  --shadow:0 10px 30px rgba(11,37,69,.07);
+  --radius:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:84px; -webkit-text-size-adjust:100%}
+body{margin:0; font-family:"Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased}
+img{max-width:100%; height:auto}
+a{color:var(--teal)}
+h1,h2,h3,h4{line-height:1.15; letter-spacing:-.02em; margin:0}
+p{margin:0}
+button,input{font-family:inherit}
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.container{width:100%; max-width:1120px; margin:0 auto; padding:0 22px}
+
+/* header */
+.site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line)}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:18px; height:64px}
+.brand{display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:20px; color:var(--navy); text-decoration:none; letter-spacing:-.02em}
+.brand-mark{width:30px; height:30px; border-radius:9px; background:var(--navy); display:grid; place-items:center; flex:0 0 30px}
+.brand-mark svg{width:20px; height:20px; display:block}
+.nav{display:flex; align-items:center; gap:24px; font-size:14.5px; font-weight:600}
+.nav a{color:var(--ink); text-decoration:none}
+.nav a:hover{color:var(--teal)}
+.header-cta{display:inline-flex; align-items:center; gap:6px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:9px 16px; border-radius:999px; white-space:nowrap}
+.header-cta:hover{background:#0c6b74}
+
+/* hero */
+.hero{position:relative; overflow:hidden; color:#fff; background:linear-gradient(155deg,#0B2545 0%,#10365E 52%,#0C5B66 100%); padding:70px 0 82px}
+.hero::before{content:""; position:absolute; inset:0; background:radial-gradient(640px 340px at 88% 8%, rgba(47,183,194,.28), transparent 65%), radial-gradient(520px 320px at 4% 100%, rgba(21,154,165,.18), transparent 70%); pointer-events:none}
+.hero-inner{position:relative; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:46px; align-items:center}
+.kicker{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--teal)}
+.hero .kicker{color:#7FD4DC}
+.hero h1{font-size:clamp(34px,4.8vw,54px); font-weight:800; line-height:1.05; margin:12px 0 16px; letter-spacing:-.03em}
+.hero-lead{font-size:clamp(16px,1.6vw,18.5px); color:#C9DAEA; max-width:580px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 24px; font-weight:700; font-size:15px; cursor:pointer; border:1px solid transparent; text-decoration:none; transition:background .15s ease,border-color .15s ease,transform .05s ease; line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn-hero{background:#1BA6B2; color:#fff; box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.btn-hero:hover{background:#22b6c3}
+.btn-ghost-hero{background:rgba(255,255,255,.06); color:#fff; border-color:rgba(255,255,255,.42)}
+.btn-ghost-hero:hover{background:rgba(255,255,255,.13)}
+.btn-ghost{background:#fff; color:var(--navy); border-color:#C3D2E0; padding:10px 16px; font-size:14px}
+.btn-ghost:hover{border-color:var(--teal); color:var(--teal)}
+.btn-link{background:none; border:none; color:var(--teal); padding:6px 3px; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.btn-link:hover{color:#0a5f67}
+.btn-disabled{background:#E9EEF3; color:#5D7085; border:1px dashed #A6B8CA; cursor:not-allowed; font-size:16px; padding:15px 28px; white-space:normal; text-align:center}
+.hero-facts{list-style:none; display:flex; flex-wrap:wrap; gap:8px 20px; margin:22px 0 0; padding:0; font-size:13.5px; color:#BFD4E6}
+.hero-facts li{display:flex; align-items:center; gap:7px}
+.hero-facts li::before{content:"✓"; color:#69D3C4; font-weight:800}
+
+.hero-card{width:100%; max-width:430px; justify-self:end; background:#fff; color:var(--ink); border-radius:20px; padding:22px 22px 20px; box-shadow:0 26px 60px rgba(3,16,32,.42); border:1px solid rgba(255,255,255,.6)}
+.hc-top{display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--teal); text-transform:uppercase}
+.hc-dot{width:9px; height:9px; border-radius:50%; background:#27A765; box-shadow:0 0 0 4px rgba(39,167,101,.16)}
+.hc-big{font-size:56px; font-weight:800; color:var(--navy); letter-spacing:-.04em; line-height:1.05; margin-top:6px}
+.hc-date{font-size:13px; color:var(--muted); font-weight:600; margin-bottom:14px}
+.hc-bar-label{display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:5px}
+.hc-track{position:relative; height:10px; background:#E4EDF4; border-radius:999px; margin-bottom:8px}
+.hc-fill{position:absolute; left:0; top:0; bottom:0; width:47%; background:linear-gradient(90deg,#149AA5,#2FB7C2); border-radius:999px}
+.hc-mark{position:absolute; left:56%; top:-4px; bottom:-4px; width:2px; background:#C2540A; border-radius:2px}
+.hc-mark::after{content:""; position:absolute; top:-3px; left:-3px; width:8px; height:8px; border-radius:50%; background:#C2540A}
+.hc-warn{font-size:12.5px; font-weight:700; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:10px; padding:7px 10px; margin-bottom:14px}
+.hc-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.hc-row > div{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:9px 10px; display:flex; flex-direction:column; gap:1px}
+.hc-row b{font-size:19px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.hc-row span{font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.25}
+.hc-row .hc-red{background:var(--red-bg); border-color:var(--red-line)}
+.hc-row .hc-red b{color:var(--red)}
+
+/* sections */
+.section{padding:74px 0}
+.section-alt{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.section-head{max-width:760px; margin-bottom:28px}
+.section-head h2{font-size:clamp(27px,3.3vw,38px); font-weight:800; margin:8px 0 10px; color:var(--navy)}
+.section-head p{color:var(--muted); font-size:16.5px}
+
+/* tools */
+.tool-grid{display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:24px; align-items:start}
+.tool-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); min-width:0}
+.tool-kicker{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--teal); text-transform:uppercase}
+.tool-card h3{font-size:22px; font-weight:800; color:var(--navy); margin:4px 0 8px}
+.tool-lead{font-size:14.5px; color:var(--muted); margin-bottom:16px}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px}
+.field{display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:700; color:var(--navy); min-width:0}
+.field input{height:44px; border:1px solid #C4D3E1; border-radius:10px; padding:0 12px; font-size:15px; color:var(--ink); background:#fff; width:100%; min-width:0; display:block}
+.field input:focus, .cert-row input:focus, .away-row input:focus{outline:3px solid rgba(14,124,134,.24); border-color:var(--teal)}
+.rows-head{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(140px,.8fr) 36px; gap:8px; padding:0 2px 6px; font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+.rows-head.away-head{grid-template-columns:1fr 1fr 36px}
+.rows{display:flex; flex-direction:column; gap:8px; margin-bottom:10px}
+.cert-row{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(140px,.8fr) 36px; gap:8px; align-items:center}
+.away-row{display:grid; grid-template-columns:1fr 1fr 36px; gap:8px; align-items:center}
+.cert-row input, .away-row input{height:44px; border:1px solid #C4D3E1; border-radius:10px; padding:0 11px; font-size:14.5px; color:var(--ink); background:#fff; width:100%; min-width:0; display:block}
+.cert-row .cert-name{padding:0 12px}
+.row-remove{width:36px; height:44px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--muted); font-size:20px; cursor:pointer; line-height:1; padding:0}
+.row-remove:hover{border-color:var(--red-line); color:var(--red); background:var(--red-bg)}
+.tool-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:12px; padding-top:4px}
+.save-note{margin-left:auto; font-size:12px; color:var(--muted)}
+
+/* results */
+.result-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); min-width:0}
+.summary{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:14px; border:1px solid var(--line); margin-bottom:14px; background:var(--bg)}
+.summary-icon{flex:0 0 26px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px; color:#fff; background:#5C7B95}
+.summary-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.summary-text strong{font-size:15px; line-height:1.3; color:inherit; overflow-wrap:anywhere}
+.summary-text span{font-size:13px; line-height:1.4; opacity:.92; overflow-wrap:anywhere}
+.summary-danger{background:var(--red-bg); border-color:var(--red-line); color:var(--red)}
+.summary-danger .summary-icon{background:var(--red)}
+.summary-warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber)}
+.summary-warn .summary-icon{background:var(--amber)}
+.summary-ok{background:var(--green-bg); border-color:var(--green-line); color:var(--green)}
+.summary-ok .summary-icon{background:var(--green)}
+.summary-empty{background:var(--teal-soft); border-color:#BFDDE0; color:var(--navy)}
+.summary-empty .summary-icon{background:var(--teal)}
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:14px}
+.stat{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:8px 10px; display:flex; flex-direction:column; gap:1px; min-width:0}
+.stat span{font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stat b{font-size:13.5px; font-weight:800; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stat b small{font-size:11px; font-weight:600; color:var(--muted)}
+.result-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.res-item{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:11px 12px; border:1px solid var(--line); border-left:4px solid #9DB2C6; border-radius:12px; background:#fff}
+.res-main{min-width:0; flex:1}
+.res-name{font-weight:700; font-size:14.5px; color:var(--navy); overflow-wrap:anywhere}
+.res-exp{display:inline-block; font-weight:500; font-size:12.5px; color:var(--muted); margin-left:4px}
+.res-msg{font-size:13px; color:#3E546A; margin-top:2px; overflow-wrap:anywhere}
+.badge{flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.05em; padding:5px 9px; border-radius:999px; white-space:nowrap; border:1px solid transparent}
+.res-danger{border-left-color:#C0392B; background:#FFFBFA}
+.badge-danger{background:var(--red-bg); color:var(--red); border-color:var(--red-line)}
+.res-warn{border-left-color:#D08A00; background:#FFFCF2}
+.badge-warn{background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line)}
+.res-ok{border-left-color:#23945A; background:#FAFEFB}
+.badge-ok{background:var(--green-bg); color:var(--green); border-color:var(--green-line)}
+.res-muted{border-left-color:#A9B9C9; background:var(--bg)}
+.badge-muted{background:#E9EEF3; color:#5D7085; border-color:#D5DEE7}
+.res-empty{font-size:13px; color:var(--muted); padding:8px 2px; line-height:1.5}
+
+/* away tool */
+.away-stats{display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:10px; margin-bottom:14px}
+.big-stat{background:var(--navy); color:#fff; border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center; min-width:0}
+.big-stat span{font-size:38px; font-weight:800; line-height:1.05; letter-spacing:-.03em}
+.big-stat small{font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:#BFD3E6; font-weight:700; margin-top:4px}
+.stat-mini{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:3px; justify-content:center; min-width:0}
+.stat-mini span{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; font-weight:800; color:var(--muted)}
+.stat-mini b{font-size:20px; font-weight:800; color:var(--navy); letter-spacing:-.02em}
+.gauge{margin:4px 0 4px}
+.gauge-track{position:relative; height:14px; background:#E4EDF4; border-radius:999px; margin-top:34px}
+.gauge-fill{position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px; background:#149AA5; transition:width .25s ease}
+.gauge-fill.gauge-danger{background:linear-gradient(90deg,#C0392B,#E05A4B)}
+.gauge-fill.gauge-warn{background:linear-gradient(90deg,#D08A00,#E9A91F)}
+.gauge-fill.gauge-ok{background:linear-gradient(90deg,#149AA5,#2FB7C2)}
+.gauge-fill.gauge-empty{background:#B7C6D5}
+.gauge-marker{position:absolute; top:-5px; bottom:-5px; width:2px; background:var(--navy); border-radius:2px; transform:translateX(-1px)}
+.gauge-marker span{position:absolute; top:-25px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:10.5px; font-weight:800; color:var(--navy); background:#fff; border:1px solid var(--line); border-radius:999px; padding:2px 8px; line-height:1.3}
+.gauge-scale{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:9px; font-weight:600}
+.away-status{margin-top:10px; font-weight:800; font-size:13px; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--muted)}
+.status-danger{background:var(--red-bg); border-color:var(--red-line); color:var(--red)}
+.status-warn{background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber)}
+.status-ok{background:var(--green-bg); border-color:var(--green-line); color:var(--green)}
+.status-empty{background:var(--bg); color:var(--muted)}
+.months{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:12px}
+.month-cell{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:6px 7px 7px; display:flex; flex-direction:column; gap:2px; min-width:0}
+.month-cell span{font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.month-cell b{font-size:14px; font-weight:800; color:var(--navy)}
+.month-cell i{display:block; height:5px; background:#E2EBF2; border-radius:999px; overflow:hidden}
+.month-cell em{display:block; height:100%; background:#2FB7C2; border-radius:999px}
+.month-cell.has-away{background:#fff}
+.warnings{margin-top:10px; font-size:12.5px; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:10px; padding:8px 12px}
+.warnings p{margin:2px 0}
+
+/* privacy strip */
+.privacy-strip{display:flex; gap:12px; align-items:flex-start; margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:13.5px; color:var(--muted)}
+.privacy-strip svg{flex:0 0 20px; width:20px; height:20px; margin-top:2px}
+.privacy-strip strong{color:var(--navy)}
+
+/* vault */
+.vault-intro{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:34px; align-items:center; margin-bottom:30px}
+.price-line{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; margin-bottom:14px}
+.price{font-size:48px; font-weight:800; color:var(--navy); letter-spacing:-.04em; line-height:1}
+.price-note{font-size:13.5px; font-weight:600; color:var(--muted)}
+.check-list{list-style:none; margin:0 0 20px; padding:0; display:flex; flex-direction:column; gap:9px}
+.check-list li{position:relative; padding-left:28px; font-size:15px; color:var(--ink)}
+.check-list li::before{content:"✓"; position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--green-bg); color:var(--green); font-size:12px; font-weight:800; display:grid; place-items:center}
+.cta-row{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px}
+.cta-note{flex:1 1 240px; font-size:12.5px; color:var(--muted); min-width:200px}
+.vault-cover{position:relative; justify-self:center; width:100%; max-width:340px}
+.vault-cover img{display:block; width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 18px 44px rgba(11,37,69,.18); background:#fff}
+.vault-cover figcaption{font-size:12px; color:var(--muted); text-align:center; margin-top:10px}
+
+.tabs-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:12px}
+.tab-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:5px; min-width:0}
+.tab-num{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--teal)}
+.tab-card h4{font-size:16.5px; font-weight:800; color:var(--navy)}
+.tab-card p{font-size:13.5px; color:var(--muted); line-height:1.5}
+
+.subhead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:34px 0 16px}
+.subhead h3{font-size:22px; font-weight:800; color:var(--navy)}
+.subhead span{font-size:13px; color:var(--muted)}
+.gallery{columns:2; column-gap:18px}
+.gallery figure{margin:0 0 18px; break-inside:avoid; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 8px 22px rgba(11,37,69,.05)}
+.gallery img{display:block; width:100%; height:auto; background:#F3F6F9}
+.gallery figcaption{padding:10px 14px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line)}
+.gallery figcaption strong{color:var(--navy)}
+
+.why-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:30px}
+.why-card{background:linear-gradient(160deg,#0B2545,#10375E); color:#fff; border-radius:16px; padding:20px}
+.why-card h4{font-size:16px; font-weight:800; margin-bottom:6px}
+.why-card p{font-size:13.5px; color:#C7D8E8; line-height:1.55}
+
+/* faq */
+.faq{max-width:840px; margin:0 auto; display:flex; flex-direction:column; gap:10px}
+.faq details{background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 18px}
+.faq summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:700; font-size:15px; color:var(--navy); display:flex; justify-content:space-between; align-items:flex-start; gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; font-size:21px; color:var(--teal); font-weight:700; line-height:1; flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 16px; margin:0; color:var(--muted); font-size:14px; line-height:1.62}
+
+/* footer */
+.site-footer{background:var(--navy); color:#C7D8E8; padding:42px 0 46px}
+.footer-inner{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:28px; align-items:start}
+.brand-light{color:#fff}
+.footer-tag{margin-top:10px; font-size:13.5px; color:#A9C0D6}
+.footer-note p{font-size:12.5px; line-height:1.65; color:#A9C0D6; margin-bottom:8px}
+.footer-note p:last-child{margin-bottom:0}
+
+/* responsive */
+@media (max-width:940px){
+  .hero-inner{grid-template-columns:1fr; gap:34px}
+  .hero-card{justify-self:start; max-width:520px}
+  .tool-grid{grid-template-columns:1fr}
+  .vault-intro{grid-template-columns:1fr; gap:26px}
+  .vault-cover{justify-self:start; max-width:300px}
+  .tabs-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .nav{display:none}
+  .section{padding:54px 0}
+  .hero{padding:46px 0 56px}
+  .hero-cta .btn{width:100%}
+  .tool-card,.result-card{padding:18px}
+  .field-row{grid-template-columns:1fr}
+  .rows-head{display:none}
+  .cert-row{grid-template-columns:minmax(0,1fr) 44px}
+  .cert-row .cert-name{grid-column:1 / -1}
+  .cert-row .cert-expiry{min-width:0}
+  .cert-row .row-remove{width:44px}
+  .away-row{grid-template-columns:minmax(0,1fr) 44px}
+  .away-row .away-start{grid-column:1 / -1}
+  .away-row .row-remove{width:44px}
+  .stats{grid-template-columns:1fr 1fr}
+  .away-stats{grid-template-columns:1fr 1fr}
+  .big-stat{grid-column:1 / -1}
+  .months{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabs-grid{grid-template-columns:1fr}
+  .gallery{columns:1}
+  .res-item{flex-direction:column; gap:7px}
+  .save-note{margin-left:0; flex-basis:100%}
+  .subhead{flex-direction:column; gap:4px}
+  .btn-disabled{width:100%}
+  .hc-big{font-size:48px}
+}
+@media (max-width:420px){
+  .hero-card{padding:18px}
+  .price{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="AwayOps home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M2 13.5c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 3.3-1.6 4.8-.3" stroke="#2FB7C2" stroke-width="2" stroke-linecap="round"/><path d="M10 2.4l1.8 4.3-1.8 1.5-1.8-1.5z" fill="#fff"/></svg>
+      </span>
+      AwayOps
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#checker">Cert checker</a>
+      <a href="#awaydays">183-day counter</a>
+      <a href="#vault">Vault — $39</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="#vault">Vault · $39</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="kicker">For seafarers · FIFO · rotation workers</span>
+        <h1>Your certificates shouldn't expire while you're at sea.</h1>
+        <p class="hero-lead">Two free tools that show whether a certificate dies mid-hitch and how many days you've spent away — plus a $39 spreadsheet + field guide that keeps your certs, house, bills and 2FA from falling apart while you're gone.</p>
+        <div class="hero-cta">
+          <a class="btn btn-hero" href="#checker">Check my cert expiry — free</a>
+          <a class="btn btn-ghost-hero" href="#vault">See the $39 Vault</a>
+        </div>
+        <ul class="hero-facts">
+          <li>100% in your browser — nothing uploaded</li>
+          <li>No sign-up, no email</li>
+          <li>Works on mobile</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hc-top"><span>Next hitch · D-day</span><span class="hc-dot"></span></div>
+        <div class="hc-big">D-13</div>
+        <div class="hc-date">Sun 10 Jan 2027 · MV Atlantic Titan</div>
+        <div class="hc-bar-label"><span>Embark</span><span>Return · day 131</span></div>
+        <div class="hc-track"><div class="hc-fill"></div><span class="hc-mark"></span></div>
+        <div class="hc-warn">Seafarer Medical (ENG1) expires on day 32 of 131</div>
+        <div class="hc-row">
+          <div><b>233</b><span>days away · 2026</span></div>
+          <div><b>63.8%</b><span>of the year</span></div>
+          <div class="hc-red"><b>OVER</b><span>183-day reference</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TOOL 01: CERT CHECKER ============================== -->
+  <section class="section" id="checker">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Free tool 01</span>
+        <h2>Hitch / Rotation Cert-Expiry Checker</h2>
+        <p>Enter your next embarkation and return dates, then add each certificate, visa, passport or medical. The checker tells you straight away if anything expires before you're back.</p>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-card" id="certForm">
+          <span class="tool-kicker">Step 1 · your hitch</span>
+          <h3>When are you next away?</h3>
+          <p class="tool-lead">Dates use your device's calendar. Both the embark day and the return day count as days away.</p>
+          <div class="field-row">
+            <label class="field"><span>Next embarkation date</span>
+              <input type="date" id="certEmbark" autocomplete="off">
+            </label>
+            <label class="field"><span>Return (disembark) date</span>
+              <input type="date" id="certReturn" autocomplete="off">
+            </label>
+          </div>
+
+          <span class="tool-kicker">Step 2 · your documents</span>
+          <div class="rows-head"><span>Certificate / document</span><span>Expiry date</span><span class="sr-only">Remove</span></div>
+          <div id="certRows" class="rows"></div>
+          <button type="button" class="btn btn-ghost" id="certAdd">+ Add certificate</button>
+          <div class="tool-actions">
+            <button type="button" class="btn-link" id="certExample">Load example</button>
+            <button type="button" class="btn-link" id="certClear">Clear</button>
+            <span class="save-note" id="certSaveNote">Saved in this browser only</span>
+          </div>
+        </div>
+
+        <div class="result-card" id="certResult" aria-live="polite" data-level="empty">
+          <div class="summary summary-empty" id="certSummary"></div>
+          <div class="stats" id="certStats"></div>
+          <ul class="result-list" id="certList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TOOL 02: AWAY DAYS ============================== -->
+  <section class="section section-alt" id="awaydays">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Free tool 02</span>
+        <h2>Quick Away-Days Counter</h2>
+        <p>How many days will you spend away from home this year? Add your leave-home → return-home dates and see the total against the 183-day reference threshold.</p>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-card" id="awayForm">
+          <span class="tool-kicker">Step 1 · the year</span>
+          <h3>Which year are you counting?</h3>
+          <p class="tool-lead">Enter any year — dates outside that year are clipped to 1 Jan – 31 Dec. Overlapping periods are counted once.</p>
+          <div class="field-row">
+            <label class="field"><span>Calendar year</span>
+              <input type="number" id="awayYear" min="2000" max="2100" step="1" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+
+          <span class="tool-kicker">Step 2 · your trips away</span>
+          <div class="rows-head away-head"><span>Leave home</span><span>Return home</span><span class="sr-only">Remove</span></div>
+          <div id="awayRows" class="rows"></div>
+          <button type="button" class="btn btn-ghost" id="awayAdd">+ Add away period</button>
+          <div class="tool-actions">
+            <button type="button" class="btn-link" id="awayExample">Load example</button>
+            <button type="button" class="btn-link" id="awayClear">Clear</button>
+            <span class="save-note">Saved in this browser only</span>
+          </div>
+        </div>
+
+        <div class="result-card" id="awayResult" aria-live="polite" data-level="empty">
+          <div class="summary summary-empty" id="awaySummary"></div>
+          <div class="away-stats">
+            <div class="big-stat"><span id="awayTotal">0</span><small>days away</small></div>
+            <div class="stat-mini"><span>Days at home</span><b id="awayHome">0</b></div>
+            <div class="stat-mini"><span>Away % of year</span><b id="awayPct">0.0%</b></div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-track">
+              <div class="gauge-fill gauge-empty" id="awayGaugeFill"></div>
+              <div class="gauge-marker" id="awayGaugeMarker" title="183 days"><span>183-day reference</span></div>
+            </div>
+            <div class="gauge-scale"><span>0 days</span><span id="awayGaugeMax">365 days</span></div>
+          </div>
+          <div class="away-status status-empty" id="awayStatus"></div>
+          <div class="months" id="awayMonths"></div>
+          <div class="warnings" id="awayWarnings" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="privacy-strip">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#0E7C86" stroke-width="2"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="#0E7C86" stroke-width="2" stroke-linecap="round"/></svg>
+        <p><strong>Your dates stay on this device.</strong> Both calculators save only to this browser's local storage so your entries are here when you come back — no account, no server, no tracking. Press <em>Clear</em> in either tool to delete its saved data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== VAULT ($39) ============================== -->
+  <section class="section" id="vault">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">The full kit · $39</span>
+        <h2>Away-From-Home Ops Vault</h2>
+        <p>The free tools above check one thing each. The Vault keeps the whole rotation in order: certificates, away days, the house, the bills and your 2FA handover — in one Excel workbook and one 8-page playbook.</p>
+      </div>
+
+      <div class="vault-intro">
+        <div>
+          <div class="price-line">
+            <span class="price">$39</span>
+            <span class="price-note">one-time payment · instant digital download · Excel (.xlsx) + PDF + start guide</span>
+          </div>
+          <ul class="check-list">
+            <li><strong>5-tab Excel workbook:</strong> Dashboard, Cert Expiry Tracker, Hitch Day Counter, House &amp; Bills Checklist, 2FA Handover Matrix</li>
+            <li><strong>8-page SMS 2FA &amp; Away Playbook</strong> with the D-30 → D-1, while-away and return checklists</li>
+            <li><strong>Emergency handover template</strong> + trusted-contact protocol to leave with someone at home</li>
+            <li><strong>Works offline</strong> — Excel 2016+, Microsoft 365, LibreOffice Calc; standard formulas only, no macros</li>
+            <li><strong>Sample data included</strong> so you can see every formula working in about 15 minutes</li>
+            <li><strong>Single-user licence</strong> — reuse it for every rotation</li>
+          </ul>
+          <div class="cta-row">
+            <button type="button" class="btn btn-disabled" id="gumroadBtn" aria-disabled="true" title="Checkout is not open yet">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Coming Soon on Gumroad
+            </button>
+            <span class="cta-note">Checkout isn't open yet — no payment is taken on this page. This button will link to our Gumroad store at launch.</span>
+          </div>
+        </div>
+        <figure class="vault-cover">
+          <img src="assets/preview-playbook-cover.jpg" alt="Cover of the AwayOps SMS 2FA and Away Playbook PDF — 8 pages" width="770" height="1017" loading="lazy">
+          <figcaption>Included: the 8-page AwayOps Playbook (PDF)</figcaption>
+        </figure>
+      </div>
+
+      <div class="subhead"><h3>What's inside the workbook</h3><span>5 tabs · live formulas · dropdowns · print-ready</span></div>
+      <div class="tabs-grid">
+        <div class="tab-card">
+          <span class="tab-num">TAB 01</span>
+          <h4>Dashboard</h4>
+          <p>Next hitch D-day, certificates expiring within 90 days, away days vs 183, checklist %, monthly fixed costs and 2FA lockout risk — on one screen, with an auto-generated action board.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-num">TAB 02</span>
+          <h4>Cert Expiry Tracker</h4>
+          <p>Up to 30 documents. Your renewal lead time drives an automatic OK / RENEW SOON / OVERDUE status, the days left and the exact date your renewal must start.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-num">TAB 03</span>
+          <h4>Hitch Day Counter</h4>
+          <p>Embark and disembark dates become days away, month-by-month totals, an annual summary and a 183-day reference gauge — with a clear not-tax-advice note.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-num">TAB 04</span>
+          <h4>House &amp; Bills Checklist</h4>
+          <p>36 pre-filled tasks across D-30, D-7, D-1, while away and return — with category, owner and Done dropdowns, plus a monthly fixed-cost table.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-num">TAB 05</span>
+          <h4>2FA Handover Matrix</h4>
+          <p>A map of your critical accounts: SMS required, TOTP / passkey status, backup codes saved, trusted contact role and migration status. Never stores passwords.</p>
+        </div>
+        <div class="tab-card">
+          <span class="tab-num">INCLUDED</span>
+          <h4>Playbook + Start Guide</h4>
+          <p>8-page PDF covering the SMS 2FA fix, printable checklists, the emergency handover template and what to do when it goes wrong — plus a 15-minute setup guide.</p>
+        </div>
+      </div>
+
+      <div class="subhead"><h3>See inside</h3><span>previews from the actual workbook and playbook</span></div>
+      <div class="gallery">
+        <figure>
+          <img src="assets/preview-dashboard.jpg" alt="AwayOps Vault Dashboard tab with six cards: next hitch D-13, certificates expiring within 90 days, away days 233, checklist 19.4%, monthly fixed costs USD 1,820 and 2FA lockout risk 5" width="940" height="1538" loading="lazy">
+          <figcaption><strong>Dashboard tab</strong> — six live cards and an auto-generated action board</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/preview-cert-tracker.jpg" alt="Cert Expiry Tracker tab showing OK, RENEW SOON and OVERDUE statuses with renewal start dates" width="940" height="388" loading="lazy">
+          <figcaption><strong>Cert Expiry Tracker</strong> — OK / RENEW SOON / OVERDUE with renewal start dates</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/preview-house-checklist.jpg" alt="House and Bills Checklist tab showing D-30 and D-7 tasks with Category, Timing, Owner and Done columns" width="940" height="528" loading="lazy">
+          <figcaption><strong>House &amp; Bills Checklist</strong> — D-30 → Return tasks and monthly fixed costs</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/preview-2fa-matrix.jpg" alt="2FA Handover Matrix tab with a red warning header and migration statuses for ten example accounts" width="940" height="387" loading="lazy">
+          <figcaption><strong>2FA Handover Matrix</strong> — a map of login methods, never a password vault</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/preview-playbook-cover.jpg" alt="AwayOps Playbook cover with title The Away-From-Home Ops Playbook" width="770" height="1017" loading="lazy">
+          <figcaption><strong>AwayOps Playbook</strong> — 8 pages, print-ready</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/preview-handover-template.jpg" alt="Emergency handover template page with fields for trip dates, trusted contact, account map and signatures" width="770" height="771" loading="lazy">
+          <figcaption><strong>Emergency handover template</strong> — fill in and leave a copy at home</figcaption>
+        </figure>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h4>One missed certificate = a lost contract</h4>
+          <p>The tracker starts the renewal clock at expiry minus your lead time — not on the last day, when the clinic or embassy is booked out.</p>
+        </div>
+        <div class="why-card">
+          <h4>Built for months away</h4>
+          <p>No account, no cloud, no macros. Open the workbook in any supported spreadsheet app, on any device, with no internet.</p>
+        </div>
+        <div class="why-card">
+          <h4>Reuse it every rotation</h4>
+          <p>Blank formula rows are ready for 30 certificates, 50 hitches, 50 checklist tasks and 50 services — set it up once, update it each trip.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+        <span class="kicker">Questions</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Are these free tools really free?</summary>
+          <p>Yes. The cert-expiry checker and the away-days counter are free and run entirely in your browser. The $39 Vault is the downloadable Excel workbook + PDF playbook that covers the whole away-from-home operation.</p>
+        </details>
+        <details>
+          <summary>Is the 183-day counter tax advice?</summary>
+          <p>No. The 183-day figure is a common tax-residency reference point. Rules differ by country — counting methods, tie-breakers, treaty rules and visa conditions all vary. Use the gauge as a prompt to talk to a qualified tax advisor; it does not determine your tax residence.</p>
+        </details>
+        <details>
+          <summary>Is my data sent anywhere?</summary>
+          <p>No. Both tools save your dates only in this browser's local storage so they're still here when you come back. Nothing is uploaded and there is no account. Press <em>Clear</em> in either tool to remove its saved data.</p>
+        </details>
+        <details>
+          <summary>What files do I get for $39?</summary>
+          <p>When checkout opens on Gumroad: <strong>AwayOps_Vault_v1.xlsx</strong> (5-tab Excel workbook), <strong>AwayOps_SMS_2FA_and_Away_Playbook.pdf</strong> (8 pages) and <strong>README_START_HERE.txt</strong> (a 15-minute setup guide). One-time payment, instant download.</p>
+        </details>
+        <details>
+          <summary>Which spreadsheet apps does the workbook support?</summary>
+          <p>Excel 2016 or newer, Microsoft 365 (desktop and web), and LibreOffice Calc 7+. It can also be imported into Google Sheets. Formulas use standard functions only — no macros, no XLOOKUP or other newer-only functions.</p>
+        </details>
+        <details>
+          <summary>Is the Vault tax, legal or security advice?</summary>
+          <p>No. It is a personal planning tool. Certificate rules, carrier policies, bank verification and tax-residency rules vary by country and change over time — confirm anything that matters with your employer, provider or a qualified advisor. And never store passwords, one-time codes or recovery keys in the workbook.</p>
+        </details>
+        <details>
+          <summary>Can I share it with my crew or family?</summary>
+          <p>The licence is single-user for personal use. Send them the store link rather than the files, so each person gets their own copy and updates.</p>
+        </details>
+        <details>
+          <summary>When can I buy it — and what about refunds?</summary>
+          <p>Checkout is coming soon on Gumroad; the button in the Vault section will become the live store link. The draft refund policy is a 14-day refund if the files are faulty or won't open and we can't fix that with you. Detailed terms will be shown at checkout.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a class="brand brand-light" href="#top" aria-label="AwayOps home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M2 13.5c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 3.3-1.6 4.8-.3" stroke="#2FB7C2" stroke-width="2" stroke-linecap="round"/><path d="M10 2.4l1.8 4.3-1.8 1.5-1.8-1.5z" fill="#fff"/></svg>
+        </span>
+        AwayOps
+      </a>
+      <p class="footer-tag">Tools for people who work away from home.</p>
+    </div>
+    <div class="footer-note">
+      <p>The free calculators run entirely in your browser. Dates you enter are stored only in this browser's local storage and are never sent to a server.</p>
+      <p>Everything on this site is a planning tool — not legal, tax, immigration, medical or security advice. © <span id="yearCopyright">2026</span> AwayOps. Single-user licence for personal use.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AwayOps Vault — Away-From-Home Ops Spreadsheet + 2FA & Departure Playbook",
+    "description": "A 5-tab Excel workbook and 8-page PDF playbook for seafarers, FIFO and rotation workers: certificate expiry tracker, hitch day counter with 183-day reference, pre-departure home and bills checklist, and a 2FA handover matrix. Works offline.",
+    "brand": {"@type": "Brand", "name": "AwayOps"},
+    "category": "Digital template",
+    "offers": {
+      "@type": "Offer",
+      "price": "39.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/PreOrder",
+      "url": "https://dive7880-ship-it.github.io/awayops/#vault"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both free tools save dates only in this browser's local storage. Nothing is uploaded and there is no account."}},
+      {"@type": "Question", "name": "Is the 183-day counter tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 183-day figure is a common tax-residency reference point only; rules differ by country and you should confirm with a qualified tax advisor."}},
+      {"@type": "Question", "name": "What files do I get for $39?", "acceptedAnswer": {"@type": "Answer", "text": "AwayOps_Vault_v1.xlsx (5-tab Excel workbook), AwayOps_SMS_2FA_and_Away_Playbook.pdf (8 pages) and README_START_HERE.txt."}},
+      {"@type": "Question", "name": "Which spreadsheet apps does the workbook support?", "acceptedAnswer": {"@type": "Answer", "text": "Excel 2016 or newer, Microsoft 365, LibreOffice Calc 7+, and import into Google Sheets. Standard functions only, no macros."}}
+    ]
+  }
+]
+</script>
+
+<script src="awayops.js"></script>
+</body>
+</html>
